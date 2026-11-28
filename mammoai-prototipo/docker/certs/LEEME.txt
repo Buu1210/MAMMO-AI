@@ -1,0 +1,6 @@
+Certificados raíz adicionales para construir la imagen de Docker (opcional).
+
+Si tu antivirus o tu red inspecciona HTTPS (por ejemplo AVG/Avast Web Shield o un proxy
+corporativo), pip falla dentro del contenedor con CERTIFICATE_VERIFY_FAILED. Exporta ese
+certificado raíz en formato PEM con extensión .crt y déjalo en esta carpeta; el Dockerfile
+lo agrega a los certificados de confianza. Los .crt no se suben a git.

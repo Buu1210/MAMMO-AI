@@ -347,6 +347,36 @@ Para presentar en otro equipo con los mismos datos, basta copiar la carpeta comp
 entorno virtual como arriba y ejecutar `pg_portable.py start`. Las rutas de los estudios son relativas, así que la
 carpeta puede estar en cualquier unidad.
 
+### 9.5 Con Docker (alternativa sin instalar Python ni PostgreSQL)
+
+Requiere Docker Desktop. Levanta tres contenedores: **db** (PostgreSQL 18 oficial con `database/mammo_ai_bd.sql`),
+**init** (registra el catálogo de modelos y escenarios) y **web** (la aplicación, inferencia en CPU). El modelo y
+las imágenes no van dentro de la imagen: se leen de `models/` y `data/` del equipo (descárgalos como en 9.1).
+
+```powershell
+python scripts\docker_env.py
+docker compose --env-file docker\docker.env up -d --build
+```
+
+La web queda en <http://localhost:8501> (solo en este equipo). Comandos útiles:
+
+| Para | Comando |
+|---|---|
+| Ver el código de instalación (configuración inicial) | `docker compose --env-file docker\docker.env exec web cat config/codigo_instalacion.local.txt` |
+| Cargar los datos de demostración | `docker compose --env-file docker\docker.env exec web python scripts/seed_demo.py` |
+| Ver los registros | `docker compose --env-file docker\docker.env logs -f web` |
+| Encender también la API | `docker compose --env-file docker\docker.env --profile api up -d` |
+| Apagar (conserva los datos) | `docker compose --env-file docker\docker.env down` |
+| Borrar todo, incluida la base | `docker compose --env-file docker\docker.env down -v` |
+
+`docker/docker.env` guarda las contraseñas generadas al azar y no se sube a git. La base de Docker es
+independiente de la base portable de `pg_portable.py`.
+
+Si la construcción falla con `CERTIFICATE_VERIFY_FAILED`, el antivirus o la red inspeccionan HTTPS: deja su
+certificado raíz en `docker/certs/` (ver `docker/certs/LEEME.txt`). Si Docker Desktop se cierra solo al
+construir, limita su memoria con `%USERPROFILE%\.wslconfig` (`[wsl2]`, `memory=4GB`, `swap=8GB`) y ejecuta
+`wsl --shutdown`.
+
 ## 10. Datos de prueba
 
 `scripts/seed_demo.py` crea, usando el flujo real de la aplicación y el modelo de verdad: 1 superadministrador,

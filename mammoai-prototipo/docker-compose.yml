@@ -1,0 +1,78 @@
+# MammoAI con Docker: PostgreSQL 18 + catálogo + aplicación web (y API opcional).
+#
+# Primera vez:
+#   python scripts/docker_env.py                       # genera docker/docker.env con contraseñas al azar
+#   docker compose --env-file docker/docker.env up -d --build
+# Web:  http://localhost:8501   ·   API (opcional): docker compose --env-file docker/docker.env --profile api up -d
+#
+# Volúmenes del equipo (no van en la imagen): models/ (modelo .pth), data/processed y data/raw (imágenes).
+
+name: mammoai
+
+services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: mammo_ai
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?ejecuta scripts/docker_env.py}
+      MAMMO_APP_PASSWORD: ${MAMMO_APP_PASSWORD:?ejecuta scripts/docker_env.py}
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./database/mammo_ai_bd.sql:/docker-entrypoint-initdb.d/01_mammo_ai_bd.sql:ro
+      - ./docker/initdb/02_rol_app.sh:/docker-entrypoint-initdb.d/02_rol_app.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d mammo_ai"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Registra, como dueño de la base, el catálogo que la app no puede escribir (modelos y escenarios del tutor).
+  init:
+    image: mammoai:latest      # la construye el servicio web (una sola vez)
+    pull_policy: never
+    command: ["python", "scripts/pg_portable.py", "catalogo"]
+    environment:
+      MAMMOAI_OWNER_DATABASE_URL: postgresql+psycopg://postgres:${POSTGRES_PASSWORD}@db:5432/mammo_ai
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  web:
+    image: mammoai:latest
+    build: .
+    restart: unless-stopped
+    environment: &app_env
+      MAMMOAI_DATABASE_URL: postgresql+psycopg://mammo_app:${MAMMO_APP_PASSWORD}@db:5432/mammo_ai
+      MAMMOAI_SECRET_KEY: ${MAMMOAI_SECRET_KEY:?ejecuta scripts/docker_env.py}
+      MAMMOAI_ARTIFACT_ROOT: /app/storage
+    volumes: &app_volumes
+      - ./models:/app/models:ro
+      - ./data/processed:/app/data/processed:ro
+      - ./data/raw:/app/data/raw:ro
+      - storage:/app/storage
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      init:
+        condition: service_completed_successfully
+
+  api:
+    image: mammoai:latest
+    pull_policy: never
+    profiles: ["api"]
+    restart: unless-stopped
+    command: ["python", "-m", "uvicorn", "app.api:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment: *app_env
+    volumes: *app_volumes
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      init:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:
+  storage:

@@ -1,0 +1,25 @@
+# Nada de datos, pesos, bases, secretos ni herramientas locales dentro de la imagen.
+.venv/
+.git/
+.claude/
+.pytest_cache/
+**/__pycache__/
+*.pyc
+data/*
+!data/splits/
+!data/laterality_by_hash.json
+!data/tutor_predictions_val.csv
+models/*.pth
+models/*.pt
+outputs/clinical/
+outputs/*.log
+backups/
+logs/
+tools/
+docker/*.env
+.env
+**/*.local.*
+*.db
+*.sqlite
+*.sqlite3
+security/zap/

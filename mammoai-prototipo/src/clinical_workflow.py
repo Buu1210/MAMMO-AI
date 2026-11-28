@@ -166,11 +166,17 @@ def clinical_path(value: str) -> Path:
 
 def storage_path(value: str) -> Path:
     """Resuelve una ruta guardada dentro del almacenamiento protegido (exista o no el archivo)."""
+    from pathlib import PureWindowsPath
     root = storage_root().resolve()
-    candidate = Path(value)
-    if not candidate.is_absolute():
+    raw = str(value)
+    windows = PureWindowsPath(raw)
+    # Una ruta de Windows ("D:\...\clinical\...") vista desde Linux (Docker) no es absoluta ni se separa
+    # por "\": se normaliza para poder reubicarla igual que en Windows.
+    candidate = Path(*windows.parts) if (windows.drive or "\\" in raw) and Path(raw).parts == (raw,) else Path(raw)
+    foreign = bool(windows.drive) and not Path(raw).is_absolute()
+    if not candidate.is_absolute() and not foreign:
         candidate = root / candidate
-    elif not candidate.resolve().is_relative_to(root) and "clinical" in candidate.parts:
+    elif (foreign or not candidate.resolve().is_relative_to(root)) and "clinical" in candidate.parts:
         # Ruta absoluta de otro equipo o de otra carpeta del proyecto: se reubica bajo el almacenamiento actual.
         parts = candidate.parts
         idx = len(parts) - 1 - parts[::-1].index("clinical")

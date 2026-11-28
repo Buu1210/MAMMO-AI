@@ -88,3 +88,7 @@ data/*
 !data/splits/
 !data/laterality_by_hash.json
 !data/tutor_predictions_val.csv
+
+# === Docker (secretos locales) ===
+docker/*.env
+docker/certs/*.crt

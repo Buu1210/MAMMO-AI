@@ -82,7 +82,14 @@ def slug(name: str) -> str:
 
 
 def owner_engine(database: str | None = None) -> sa.Engine:
-    """Conexión como dueño del clúster (postgres) para tablas que la app no puede escribir."""
+    """Conexión como dueño del clúster (postgres) para tablas que la app no puede escribir.
+
+    En Docker la URL llega por MAMMOAI_OWNER_DATABASE_URL; en local se lee config/postgres.local.txt.
+    """
+    import os
+    if os.environ.get("MAMMOAI_OWNER_DATABASE_URL"):
+        return sa.create_engine(os.environ["MAMMOAI_OWNER_DATABASE_URL"],
+                                connect_args={"options": "-c search_path=mammo_ai,public"})
     secrets_file = ROOT / "config" / "postgres.local.txt"
     s = dict(l.split("=", 1) for l in secrets_file.read_text(encoding="utf-8").splitlines() if "=" in l and not l.startswith("#"))
     url = f"postgresql+psycopg://postgres:{s['POSTGRES_PASSWORD']}@{s['HOST']}:{s['PORT']}/{database or s['DATABASE']}"
