@@ -1,0 +1,354 @@
+<title>MammoAI · Guía de flujos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: columna editorial de lectura + bandas a todo el ancho; carriles por rol en una rejilla de 7 pasos */
+:root {
+  --bg: #F7F4EC; --surface: #FFFFFF; --surface-2: #EFEADD; --ink: #1C2430; --ink-2: #4A5563;
+  --line: #E3DCCB; --accent: #0E7C86; --accent-ink: #0B6B73; --accent-tint: #E3F0F1;
+  --warn: #8C5B14; --warn-tint: #FBF1DC; --bad: #B3372E;
+  --lane-pac: #E6EFE7; --lane-med: #E3F0F1; --lane-ia: #EEE8F6; --lane-adm: #F5EBDD;
+  --display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --text: 'Public Sans', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0F1418; --surface: #161C22; --surface-2: #1F272F; --ink: #E8EDF2; --ink-2: #A3B1BF;
+  --line: #2E3842; --accent: #2EC4B6; --accent-ink: #4DD3C7; --accent-tint: #12333B;
+  --warn: #F2A33C; --warn-tint: #2E2414; --bad: #E5534B;
+  --lane-pac: #1A2A20; --lane-med: #12333B; --lane-ia: #241E33; --lane-adm: #2E2418; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0F1418; --surface: #161C22; --surface-2: #1F272F; --ink: #E8EDF2; --ink-2: #A3B1BF;
+  --line: #2E3842; --accent: #2EC4B6; --accent-ink: #4DD3C7; --accent-tint: #12333B;
+  --warn: #F2A33C; --warn-tint: #2E2414; --bad: #E5534B;
+  --lane-pac: #1A2A20; --lane-med: #12333B; --lane-ia: #241E33; --lane-adm: #2E2418; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 400 15.5px/1.65 var(--text); margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 4rem; }
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 3.2rem; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.015em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.08; }
+h2 { font-size: clamp(1.45rem, 2.6vw, 1.95rem); }
+h3 { font-size: 1.12rem; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font: 500 .72rem var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); }
+.lead { color: var(--ink-2); font-size: 1.05rem; }
+section { display: grid; gap: 1.2rem; }
+
+header.top { padding-top: 2.6rem; display: grid; gap: 1rem; border-bottom: 1px solid var(--line); padding-bottom: 2rem; }
+.note { display: flex; gap: .7rem; align-items: flex-start; background: var(--warn-tint); color: var(--ink); border: 1px solid var(--line);
+  border-left: 3px solid var(--warn); border-radius: 0 10px 10px 0; padding: .8rem 1rem; max-width: 80ch; font-size: .93rem; }
+
+/* Carriles */
+.lanes-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.lanes { display: grid; grid-template-columns: 148px repeat(7, minmax(128px, 1fr)); min-width: 1040px; }
+.lane-name { font: 600 .82rem var(--text); padding: .9rem .8rem; border-top: 1px solid var(--line); display: flex; align-items: center; }
+.lane-cell { border-top: 1px solid var(--line); border-left: 1px dashed var(--line); padding: .6rem; display: flex; align-items: center; min-height: 92px; }
+.lanes .head { font: 500 .7rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); padding: .7rem .6rem; border-left: 1px dashed var(--line); }
+.lanes .head:first-child { border-left: 0; }
+.r-pac { background: var(--lane-pac); } .r-med { background: var(--lane-med); } .r-ia { background: var(--lane-ia); } .r-adm { background: var(--lane-adm); }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .55rem .65rem; font-size: .82rem; line-height: 1.4; width: 100%; }
+.step b { display: block; font-size: .84rem; color: var(--ink); }
+.step span { color: var(--ink-2); }
+.step.key { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+
+/* Matriz de accesos */
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 720px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: .9rem; }
+th, td { padding: .65rem .8rem; border-bottom: 1px solid var(--line); text-align: center; }
+th:first-child, td:first-child { text-align: left; }
+thead th { font: 600 .78rem var(--text); color: var(--ink-2); background: var(--surface-2); }
+td.y { color: var(--accent-ink); font-weight: 700; }
+td.n { color: var(--ink-2); opacity: .55; }
+
+/* Roles */
+.tabs { display: flex; flex-wrap: wrap; gap: .5rem; }
+.tabs button { font: 600 .9rem var(--text); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .5rem 1rem; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.tabs button:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 2px; }
+.panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1.6rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem; }
+.panel .why { display: grid; gap: .8rem; align-content: start; }
+.panel .why p { color: var(--ink-2); }
+.pages { display: flex; flex-wrap: wrap; gap: .4rem; }
+.pages span { font-size: .78rem; background: var(--accent-tint); color: var(--accent-ink); border-radius: 6px; padding: .2rem .5rem; font-weight: 600; }
+ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: .7rem; }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .6rem; align-items: start; }
+ol.steps li::before { content: counter(s); font: 600 .8rem var(--mono); color: var(--accent-ink); border: 1px solid var(--accent); border-radius: 50%; width: 1.7rem; height: 1.7rem; display: grid; place-items: center; }
+ol.steps b { font-weight: 600; }
+.ctl { font-family: var(--mono); font-size: .82em; background: var(--surface-2); border-radius: 4px; padding: 0 .3rem; white-space: nowrap; }
+
+/* Diagramas */
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+summary { cursor: pointer; padding: .9rem 1.1rem; font-weight: 600; }
+summary:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 2px; }
+.diagram { overflow-x: auto; padding: 0 1rem 1rem; }
+.diagram pre.mermaid { margin: 0; background: transparent; }
+.grid-limits { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+.limit { border-top: 2px solid var(--bad); padding-top: .7rem; display: grid; gap: .3rem; }
+.limit b { font-family: var(--display); font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.limit span { color: var(--ink-2); font-size: .9rem; }
+
+@media (max-width: 760px) { .panel { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">MammoAI · plataforma web</div>
+    <h1>Cómo se usa MammoAI, paso a paso</h1>
+    <p class="lead">Quién entra a qué, qué hace cada página y cómo viaja un estudio desde que llega hasta que la paciente lee el resumen de su profesional.</p>
+    <div class="note"><strong>Uso investigacional.</strong>&nbsp;La IA sugiere; el profesional interpreta y decide. La paciente solo ve lo que su médico revisó y publicó.</div>
+  </header>
+
+  <section aria-labelledby="vida">
+    <div class="eyebrow">El recorrido</div>
+    <h2 id="vida">La vida de un estudio</h2>
+    <p class="lead">Cada fila es quien actúa; cada columna, un momento del recorrido. Las casillas marcadas son las decisiones humanas que la IA nunca reemplaza.</p>
+    <div class="lanes-scroll" role="region" aria-label="Carriles del flujo de un estudio" tabindex="0">
+      <div class="lanes">
+        <div class="head"></div>
+        <div class="head">Llega</div><div class="head">Se asigna</div><div class="head">Se analiza</div><div class="head">Se lee</div><div class="head">Se revisa</div><div class="head">Se publica</div><div class="head">Se consulta</div>
+
+        <div class="lane-name r-pac">Paciente</div>
+        <div class="lane-cell r-pac"><div class="step"><b>Envía su estudio</b><span>Portal · elige profesional · acepta almacenamiento</span></div></div>
+        <div class="lane-cell r-pac"></div><div class="lane-cell r-pac"></div><div class="lane-cell r-pac"></div><div class="lane-cell r-pac"></div><div class="lane-cell r-pac"></div>
+        <div class="lane-cell r-pac"><div class="step"><b>Lee su resumen</b><span>Mis estudios · PDF de una página</span></div></div>
+
+        <div class="lane-name r-med">Médico / operador</div>
+        <div class="lane-cell r-med"><div class="step"><b>O lo carga</b><span>Estación médica · vincula paciente</span></div></div>
+        <div class="lane-cell r-med"></div>
+        <div class="lane-cell r-med"><div class="step"><b>Pulsa Analizar</b><span>Confirma lateralidad y edad</span></div></div>
+        <div class="lane-cell r-med"><div class="step key"><b>Lee sin IA</b><span>Visor · luego «Revelar resultados»</span></div></div>
+        <div class="lane-cell r-med"><div class="step key"><b>Firma dictamen</b><span>Solo médico · Revisión y publicación</span></div></div>
+        <div class="lane-cell r-med"><div class="step key"><b>Publica resumen</b><span>Lenguaje claro + próximos pasos</span></div></div>
+        <div class="lane-cell r-med"></div>
+
+        <div class="lane-name r-ia">IA</div>
+        <div class="lane-cell r-ia"></div><div class="lane-cell r-ia"></div>
+        <div class="lane-cell r-ia"><div class="step"><b>Infiere</b><span>TTA · argmax(p / umbral) · Grad-CAM · pre-reporte</span></div></div>
+        <div class="lane-cell r-ia"><div class="step"><b>Queda oculta</b><span>Hasta que el médico la revela</span></div></div>
+        <div class="lane-cell r-ia"></div><div class="lane-cell r-ia"></div><div class="lane-cell r-ia"></div>
+
+        <div class="lane-name r-adm">Administración</div>
+        <div class="lane-cell r-adm"><div class="step"><b>O llega por DICOM</b><span>Desde un PACS</span></div></div>
+        <div class="lane-cell r-adm"><div class="step"><b>Asigna</b><span>Estudio → paciente + profesional</span></div></div>
+        <div class="lane-cell r-adm"></div><div class="lane-cell r-adm"></div><div class="lane-cell r-adm"></div><div class="lane-cell r-adm"></div>
+        <div class="lane-cell r-adm"><div class="step"><b>Audita</b><span>Cada paso queda registrado</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="acceso">
+    <div class="eyebrow">Permisos</div>
+    <h2 id="acceso">Quién entra a qué</h2>
+    <p class="lead">El rol se comprueba en cada clic. Cinco intentos fallidos bloquean la cuenta 15 minutos; la sesión dura 8 horas.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Página</th><th>Paciente</th><th>Médico</th><th>Operador</th><th>Auditor</th><th>Admin</th></tr></thead>
+        <tbody>
+          <tr><td>Portal del paciente</td><td class="y">✓</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+          <tr><td>Estación médica</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td><td class="n">—</td><td class="y">✓</td></tr>
+          <tr><td>Revisión y publicación</td><td class="n">—</td><td class="y">✓</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+          <tr><td>Comparación bilateral</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td><td class="n">—</td><td class="y">✓</td></tr>
+          <tr><td>Actividad y métricas</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>Tutor de IA</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>Administración y auditoría</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="roles">
+    <div class="eyebrow">Paso a paso</div>
+    <h2 id="roles">Qué hace cada rol</h2>
+    <div class="tabs" role="tablist" aria-label="Roles">
+      <button role="tab" id="t-paciente" aria-controls="p-paciente" aria-selected="true">Paciente</button>
+      <button role="tab" id="t-medico" aria-controls="p-medico" aria-selected="false">Médico</button>
+      <button role="tab" id="t-operador" aria-controls="p-operador" aria-selected="false">Operador</button>
+      <button role="tab" id="t-auditor" aria-controls="p-auditor" aria-selected="false">Auditor</button>
+      <button role="tab" id="t-admin" aria-controls="p-admin" aria-selected="false">Administrador</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-paciente" aria-labelledby="t-paciente">
+      <div class="why"><h3>Enviar tu estudio y entender lo que tu profesional revisó</h3>
+        <p>Sin cuenta puedes leer la sección educativa (densidad A–D y preguntas frecuentes). Con tu cuenta envías estudios y lees resúmenes publicados.</p>
+        <div class="pages"><span>Portal del paciente</span></div></div>
+      <ol class="steps">
+        <li><div><b>Entra</b> con usuario y contraseña. Si usas verificación en dos pasos, ábrela en <span class="ctl">¿Usas código de verificación?</span></div></li>
+        <li><div>En <span class="ctl">Enviar un estudio</span> sube tu mamografía (PNG, JPG, TIFF o DICOM), elige el <b>profesional</b> y acepta el almacenamiento.</div></li>
+        <li><div>Pulsa <span class="ctl">Enviar para revisión</span>. Verás «Estudio #N recibido».</div></li>
+        <li><div>En <span class="ctl">Mis estudios</span>: si dice <b>Pendiente</b>, tu profesional aún no publica (la IA nunca se publica sola).</div></li>
+        <li><div>Cuando esté <b>Revisado y publicado</b>, lee el resumen y <b>Tu siguiente paso</b>; descarga el <span class="ctl">PDF de una página</span> para tu consulta.</div></li>
+      </ol>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-medico" aria-labelledby="t-medico" hidden>
+      <div class="why"><h3>Leer con apoyo de la IA y firmar tu dictamen</h3>
+        <p>Eres el único rol que firma y publica para la paciente. La IA queda oculta hasta que decides verla, para no sesgar tu primera lectura.</p>
+        <div class="pages"><span>Estación médica</span><span>Revisión y publicación</span><span>Comparación bilateral</span><span>Actividad y métricas</span><span>Tutor de IA</span></div></div>
+      <ol class="steps">
+        <li><div>En la <b>Estación médica</b> abre un estudio asignado o <span class="ctl">Cargar nueva imagen</span> (vincula la paciente tras verificar su identidad).</div></li>
+        <li><div>Explora la imagen: <span class="ctl">Preset</span>, <span class="ctl">Nivel/Ancho</span>, <span class="ctl">Invertir</span>.</div></li>
+        <li><div>Confirma lateralidad y edad y pulsa <span class="ctl">Analizar imagen</span> (IA, mapa Grad-CAM y pre-reporte).</div></li>
+        <li><div>Haz tu lectura y, si la necesitas, <span class="ctl">Revelar resultados de IA</span> y <span class="ctl">Mostrar Grad-CAM</span>. Ten presentes los límites (densidad al azar, sesgo de «Normal»).</div></li>
+        <li><div>En <b>Revisión y publicación</b> registra clasificación, densidad y BI-RADS revisados y <span class="ctl">Guardar revisión</span>.</div></li>
+        <li><div>Escribe el resumen en lenguaje claro y los próximos pasos y <span class="ctl">Publicar para la paciente</span>. Lo publicado no se sobrescribe.</div></li>
+      </ol>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-operador" aria-labelledby="t-operador" hidden>
+      <div class="why"><h3>Cargar y analizar estudios</h3>
+        <p>Apoyo técnico: prepara estudios y corre la IA, pero no firma ni publica.</p>
+        <div class="pages"><span>Estación médica</span><span>Comparación bilateral</span><span>Actividad y métricas</span><span>Tutor de IA</span></div></div>
+      <ol class="steps">
+        <li><div>En la <b>Estación médica</b>, <span class="ctl">Cargar nueva imagen</span>: vincula paciente y <b>profesional responsable</b>, marca la autorización.</div></li>
+        <li><div><span class="ctl">Guardar y abrir estudio</span> y luego <span class="ctl">Analizar imagen</span>.</div></li>
+        <li><div>Descarga el <span class="ctl">pre-reporte PDF</span> si hace falta; la revisión queda para el médico asignado.</div></li>
+        <li><div>Para asimetrías, en <b>Comparación bilateral</b> sube izquierda y derecha (misma vista) y <span class="ctl">Comparar asimetría</span>.</div></li>
+      </ol>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-auditor" aria-labelledby="t-auditor" hidden>
+      <div class="why"><h3>Vigilar actividad y calidad sin tocar estudios</h3>
+        <p>Ve indicadores y practica en el tutor; no abre ni modifica estudios.</p>
+        <div class="pages"><span>Actividad y métricas</span><span>Tutor de IA</span></div></div>
+      <ol class="steps">
+        <li><div>En <b>Actividad y métricas</b> pulsa <span class="ctl">Actualizar métricas</span> y filtra por fechas, modelo y predicción.</div></li>
+        <li><div>Revisa <b>análisis completados</b>, <b>predicciones sospechosas</b>, <b>tiempo de inferencia</b> y <b>concordancia</b> IA–médico.</div></li>
+        <li><div>En el <b>Tutor de IA</b> haz una sesión de 5 casos para ver dónde se equivoca la IA.</div></li>
+      </ol>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-admin" aria-labelledby="t-admin" hidden>
+      <div class="why"><h3>Accesos, asignación, modelo activo y trazabilidad</h3>
+        <p>Administrar no da permiso para firmar ni publicar revisiones. Cada cambio pide confirmación y queda en la auditoría.</p>
+        <div class="pages"><span>Administración y auditoría</span><span>Estación médica</span><span>Comparación bilateral</span><span>Actividad y métricas</span><span>Tutor de IA</span></div></div>
+      <ol class="steps">
+        <li><div><span class="ctl">Usuarios y accesos</span>: crea cuentas (con rol), cambia roles, desactiva y restablece la verificación en dos pasos.</div></li>
+        <li><div><span class="ctl">Asignación de estudios</span>: vincula estudio, paciente y profesional tras verificar identidad.</div></li>
+        <li><div><span class="ctl">Configuración del sistema</span>: elige el <b>modelo activo</b> y el <b>umbral de Maligno</b> mirando sensibilidad y especificidad en validación; escribe el motivo y <span class="ctl">Validar carga y aplicar</span>.</div></li>
+        <li><div>Comprueba la <b>recepción DICOM</b> y crea una <b>copia de seguridad</b> de la base.</div></li>
+        <li><div><span class="ctl">Auditoría</span>: filtra eventos y exporta el registro.</div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="diagramas">
+    <div class="eyebrow">Diagramas</div>
+    <h2 id="diagramas">Los seis flujos en detalle</h2>
+    <p class="lead">Son los mismos archivos de <span class="ctl">docs/diagramas/*.mmd</span>, importables en draw.io y Lucidchart.</p>
+    <details open><summary>Inicio de sesión y roles</summary><div class="diagram"><pre class="mermaid">flowchart LR
+    I[&quot;Inicio&quot;] --&gt; L{&quot;Iniciar sesión&lt;br/&gt;usuario + contraseña&lt;br/&gt;(+ código de 2 pasos)&quot;}
+    L -- &quot;5 intentos fallidos&quot; --&gt; B[&quot;Cuenta bloqueada 15 min&lt;br/&gt;(queda en auditoría)&quot;]
+    L -- &quot;acceso correcto&quot; --&gt; R{&quot;Rol de la cuenta&quot;}
+    R --&gt; P[&quot;&lt;b&gt;Paciente&lt;/b&gt;&lt;br/&gt;Portal del paciente&quot;]
+    R --&gt; M[&quot;&lt;b&gt;Médico&lt;/b&gt;&lt;br/&gt;Estación médica · Revisión y publicación&lt;br/&gt;Comparación bilateral · Actividad y métricas · Tutor de IA&quot;]
+    R --&gt; O[&quot;&lt;b&gt;Operador&lt;/b&gt;&lt;br/&gt;Estación médica · Comparación bilateral&lt;br/&gt;Actividad y métricas · Tutor de IA&quot;]
+    R --&gt; AU[&quot;&lt;b&gt;Auditor&lt;/b&gt;&lt;br/&gt;Actividad y métricas · Tutor de IA&quot;]
+    R --&gt; AD[&quot;&lt;b&gt;Administrador&lt;/b&gt;&lt;br/&gt;Administración y auditoría · Estación médica&lt;br/&gt;Comparación bilateral · Actividad y métricas · Tutor de IA&quot;]
+    I -.-&gt; E[&quot;Aprender y resolver dudas&lt;br/&gt;(portal del paciente, sin cuenta)&quot;]
+</pre></div></details>
+    <details open><summary>Vida completa de un estudio</summary><div class="diagram"><pre class="mermaid">flowchart TD
+    subgraph Entrada[&quot;1 · Llega el estudio&quot;]
+        E1[&quot;Paciente lo envía&lt;br/&gt;desde su portal&quot;]
+        E2[&quot;Profesional lo carga&lt;br/&gt;en la estación médica&quot;]
+        E3[&quot;PACS lo envía&lt;br/&gt;por DICOM&quot;]
+    end
+    E1 &amp; E2 &amp; E3 --&gt; AS[&quot;2 · Asignado a un médico&lt;br/&gt;(o lo asigna administración)&quot;]
+    AS --&gt; AN[&quot;3 · Analizar imagen&lt;br/&gt;preprocesa · IA con TTA · regla argmax(p/umbral)&lt;br/&gt;mapa Grad-CAM · pre-reporte PDF&quot;]
+    AN --&gt; LE[&quot;4 · Lectura del médico&lt;br/&gt;primero sin IA · luego &#x27;Revelar resultados&#x27;&quot;]
+    LE --&gt; RV[&quot;5 · Revisión y publicación&lt;br/&gt;dictamen del médico (clasificación, densidad, BI-RADS)&quot;]
+    RV --&gt; VI{&quot;¿Tiene cuenta&lt;br/&gt;paciente vinculada?&quot;}
+    VI -- No --&gt; VA[&quot;Administración vincula&lt;br/&gt;tras verificar identidad&quot;] --&gt; PU
+    VI -- Sí --&gt; PU[&quot;6 · Publicar resumen claro&lt;br/&gt;+ próximos pasos&quot;]
+    PU --&gt; PA[&quot;7 · Paciente lo ve en &#x27;Mis estudios&#x27;&lt;br/&gt;y descarga su PDF de una página&quot;]
+    AN &amp; RV &amp; PU &amp; PA -.-&gt; AU[(&quot;Auditoría inmutable&quot;)]
+    RV -.-&gt; ME[&quot;Métricas: concordancia IA vs médico&quot;]
+</pre></div></details>
+    <details open><summary>Estación médica</summary><div class="diagram"><pre class="mermaid">flowchart TD
+    A[&quot;Estación médica&quot;] --&gt; B{&quot;Bandeja&quot;}
+    B -- &quot;Estudios asignados&quot; --&gt; C[&quot;Abrir en el visor&quot;]
+    B -- &quot;Cargar nueva imagen&quot; --&gt; N[&quot;Subir mamografía&lt;br/&gt;vincular paciente · profesional&lt;br/&gt;marcar autorización&quot;] --&gt; C
+    C --&gt; V[&quot;Visor&lt;br/&gt;preset · nivel/ancho · invertir&quot;]
+    C --&gt; X{&quot;¿Ya analizado?&quot;}
+    X -- No --&gt; Y[&quot;Lateralidad + edad&lt;br/&gt;→ Analizar imagen&quot;] --&gt; Z
+    X -- Sí --&gt; Z[&quot;IA oculta por defecto&quot;]
+    Z --&gt; R[&quot;Revelar resultados de IA&lt;br/&gt;clase · probabilidades · BI-RADS heurístico&lt;br/&gt;alerta Maligno · límites conocidos&quot;]
+    R --&gt; G[&quot;Mostrar Grad-CAM&lt;br/&gt;+ opacidad&quot;]
+    R --&gt; P[&quot;Preparar reporte médico&lt;br/&gt;→ Descargar pre-reporte PDF&quot;]
+    R --&gt; F[&quot;Revisar y publicar resumen&lt;br/&gt;(solo médico)&quot;]
+</pre></div></details>
+    <details open><summary>Portal del paciente</summary><div class="diagram"><pre class="mermaid">flowchart TD
+    A[&quot;Portal del paciente&quot;] --&gt; B[&quot;Aprender y resolver dudas&lt;br/&gt;densidad A–D · preguntas frecuentes&quot;]
+    A --&gt; C{&quot;Mi estudio&lt;br/&gt;(entrar con tu cuenta)&quot;}
+    C --&gt; D[&quot;Enviar un estudio&lt;br/&gt;subir imagen · elegir profesional&lt;br/&gt;aceptar almacenamiento&quot;]
+    D --&gt; E[&quot;Estudio #N recibido&quot;]
+    C --&gt; F[&quot;Mis estudios&quot;]
+    F --&gt; G{&quot;¿Publicado por tu profesional?&quot;}
+    G -- No --&gt; H[&quot;Pendiente de revisión&lt;br/&gt;comprobante de recepción PDF&quot;]
+    G -- Sí --&gt; I[&quot;Resumen revisado + tu siguiente paso&lt;br/&gt;resumen de una página PDF&quot;]
+</pre></div></details>
+    <details open><summary>Administración y modelo activo</summary><div class="diagram"><pre class="mermaid">flowchart TD
+    A[&quot;Administración&quot;] --&gt; U[&quot;Usuarios y accesos&lt;br/&gt;crear cuenta · cambiar rol · desactivar&lt;br/&gt;restablecer 2 pasos · exportar revisiones&quot;]
+    A --&gt; S[&quot;Asignación de estudios&lt;br/&gt;estudio → paciente + profesional&quot;]
+    A --&gt; CF[&quot;Configuración del sistema&quot;]
+    A --&gt; AU[&quot;Auditoría&lt;br/&gt;filtrar · exportar&quot;]
+    CF --&gt; M{&quot;Modelo y punto operativo&quot;}
+    M --&gt; EL[&quot;Solo checkpoints elegibles&lt;br/&gt;manifiesto .serving.json + catálogo&quot;]
+    EL --&gt; UM[&quot;Elegir modelo + umbral de Maligno&lt;br/&gt;ver sensibilidad/especificidad en validación&quot;]
+    UM --&gt; AP[&quot;Motivo + confirmar&lt;br/&gt;→ Validar carga y aplicar&quot;]
+    AP --&gt; OK[&quot;Nuevas inferencias usan el modelo&lt;br/&gt;historial no cambia · queda en auditoría&quot;]
+    CF --&gt; DI[&quot;Recepción DICOM&lt;br/&gt;comprobar puerto&quot;]
+    CF --&gt; BK[&quot;Copia de seguridad de la base&quot;]
+</pre></div></details>
+    <details open><summary>Reentrenamiento en Kaggle</summary><div class="diagram"><pre class="mermaid">flowchart TD
+    A[&quot;PC local&lt;br/&gt;build_kaggle_package.py&quot;] --&gt; B[&quot;Kaggle: datasets privados&lt;br/&gt;código v2 + imágenes CBIS/Mini-MIAS&quot;]
+    B --&gt; C[&quot;Notebook + competición RSNA&lt;br/&gt;GPU T4 · Internet On&quot;]
+    C --&gt; D[&quot;Preparar RSNA&lt;br/&gt;normal · benigno · maligno&lt;br/&gt;mismo preprocesamiento de la app&quot;]
+    D --&gt; E[&quot;Splits v2&lt;br/&gt;originales intactos + RSNA por paciente&quot;]
+    E --&gt; F[&quot;Entrenar (≤ 11 h por sesión)&quot;]
+    F --&gt; G{&quot;¿Terminó?&quot;}
+    G -- &quot;Pausado&quot; --&gt; H[&quot;Agregar Output como input&lt;br/&gt;y relanzar: continúa en la época exacta&quot;] --&gt; F
+    G -- &quot;Completo&quot; --&gt; I[&quot;SWA + evaluación&lt;br/&gt;umbrales solo con validación&quot;]
+    I --&gt; J{&quot;¿Cumple todo?&lt;br/&gt;sens ≥ 85 % · spec &gt; 63.92 %&lt;br/&gt;AUC dentro de Mini-MIAS ≥ 0.75&quot;}
+    J -- No --&gt; K[&quot;Se queda el modelo de la 3060&quot;]
+    J -- Sí --&gt; L[&quot;Descargar entrega_v2.zip&lt;br/&gt;manifiesto local → registrar → activar en Administración&quot;]
+</pre></div></details>
+  </section>
+
+  <section aria-labelledby="limites">
+    <div class="eyebrow">Antes de usar resultados</div>
+    <h2 id="limites">Límites conocidos del modelo activo</h2>
+    <div class="grid-limits">
+      <div class="limit"><b>85.65 %</b><span>Sensibilidad de Maligno en test (meta ≥ 85 %; margen ±5 puntos con 216 casos).</span></div>
+      <div class="limit"><b>63.92 %</b><span>Especificidad: 105 benignos marcados como malignos.</span></div>
+      <div class="limit"><b>19 de 22</b><span>Anormales de Mini-MIAS predichos Normal: «Normal» depende de la fuente.</span></div>
+      <div class="limit"><b>~33 %</b><span>Acierto de densidad (azar): no usar como dato clínico.</span></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  function select(tab) {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        select(n); n.focus();
+      }
+    });
+  });
+  select(tabs[0]);
+})();
+</script>

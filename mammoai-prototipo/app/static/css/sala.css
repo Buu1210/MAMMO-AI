@@ -1,0 +1,79 @@
+/* ============================================================
+   MammoAI · Superficie "Sala" (visor oscuro).
+
+   Se inyecta DESPUÉS de custom.css (ver au.inject_css) y solo en
+   las páginas de lectura. Redefine tokens en :root y, al final,
+   ajusta los avisos de Streamlit para la superficie oscura.
+   ============================================================ */
+
+:root {
+    /* Superficies */
+    --lmd-bg: #0A0D10;
+    --lmd-surface: #161C22;
+    --lmd-surface-2: #262E36;
+    /* Tinta */
+    --lmd-ink: #E8EDF2;
+    --lmd-ink-2: #93A3B3;
+    --lmd-ink-3: #8B99A8;
+    /* Líneas */
+    --lmd-line: #2E3842;
+    --lmd-line-strong: #5D6878;
+    --lmd-line-stronger: #77828F;
+    /* Acento */
+    --lmd-accent: #2EC4B6;
+    --lmd-accent-text: #4DD3C7;
+    --lmd-accent-tint: #12333B;
+    --lmd-btn-text: #0A0D10;
+    --lmd-focus: #4DD3C7;
+    --lmd-focus-ring: rgba(77, 211, 199, 0.35);
+    /* Semánticos de clase */
+    --lmd-normal-text: #7FB387;
+    --lmd-normal-fill: #7FB387;
+    --lmd-benigno-text: #F2A33C;
+    --lmd-benigno-fill: #F2A33C;
+    --lmd-maligno-text: #E5534B;
+    --lmd-maligno-fill: #E5534B;
+    /* Riesgo */
+    --lmd-risk-bajo: #7FB387;
+    --lmd-risk-moderado: #F2A33C;
+    --lmd-risk-alto: #E5534B;
+    --lmd-risk-muyalto: #FF8A80;
+    /* BI-RADS 0-6 */
+    --lmd-birads-0: #93A3B3;
+    --lmd-birads-1: #7FB387;
+    --lmd-birads-2: #4DD3C7;
+    --lmd-birads-3: #F2A33C;
+    --lmd-birads-4: #E5534B;
+    --lmd-birads-5: #FF8A80;
+    --lmd-birads-6: #B39DDB;
+    /* ACR (paleta categórica, no ordinal) */
+    --lmd-acr-a: #4DD3C7;
+    --lmd-acr-b: #F2A33C;
+    --lmd-acr-c: #B39DDB;
+    --lmd-acr-d: #66BB6A;
+    /* Banner demo */
+    --lmd-demo-bg: #3A2A12;
+    --lmd-demo-text: #F2A33C;
+    --lmd-demo-accent: #F2A33C;
+    /* Sombras */
+    --lmd-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.30);
+    --lmd-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.40);
+    --lmd-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.50);
+}
+
+/* Excepción a "solo tokens": los avisos de Streamlit traen colores
+   claros fijos que deslumbran en la sala de lectura. Se oscurecen
+   conservando el color semántico en el borde izquierdo. */
+[data-testid="stAlert"] > div,
+[data-testid="stAlertContainer"] {
+    background: var(--lmd-surface-2) !important;
+    color: var(--lmd-ink) !important;
+    border: 1px solid var(--lmd-line) !important;
+}
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] li,
+[data-testid="stAlert"] strong { color: var(--lmd-ink) !important; }
+[data-testid="stAlertContentInfo"] { box-shadow: inset 3px 0 0 var(--lmd-accent); }
+[data-testid="stAlertContentWarning"] { box-shadow: inset 3px 0 0 var(--lmd-benigno-fill); }
+[data-testid="stAlertContentError"] { box-shadow: inset 3px 0 0 var(--lmd-maligno-fill); }
+[data-testid="stAlertContentSuccess"] { box-shadow: inset 3px 0 0 var(--lmd-normal-fill); }

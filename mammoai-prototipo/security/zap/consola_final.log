@@ -1,0 +1,61 @@
+﻿461 [main] INFO  org.parosproxy.paros.Constant - Copying default configuration to %USERPROFILE%\AppData\Local\Temp\mammoai_zap_t6zs4h05\zaphome\config.xml
+560 [main] INFO  org.parosproxy.paros.Constant - Creating directory %USERPROFILE%\AppData\Local\Temp\mammoai_zap_t6zs4h05\zaphome\session
+561 [main] INFO  org.parosproxy.paros.Constant - Creating directory %USERPROFILE%\AppData\Local\Temp\mammoai_zap_t6zs4h05\zaphome\dirbuster
+561 [main] INFO  org.parosproxy.paros.Constant - Creating directory %USERPROFILE%\AppData\Local\Temp\mammoai_zap_t6zs4h05\zaphome\fuzzers
+562 [main] INFO  org.parosproxy.paros.Constant - Creating directory %USERPROFILE%\AppData\Local\Temp\mammoai_zap_t6zs4h05\zaphome\plugin
+Job replacer set description = token
+Job replacer set url = http://127.0.0.1:8000/.*
+Job replacer set matchType = req_header
+Job replacer set matchString = Authorization
+Job replacer set replacementString = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkZmVhMzdlNy02OTI5LTRlNDMtODZkNi00MGU1NTA5OWVjZGEiLCJzY29wZSI6ImFjY2VzcyIsImlhdCI6MTc5NTgzMjI1MiwiZXhwIjoxNzk1ODYxMDUyfQ.mMLZN5ZLLLAc2Z36wPcAAZ0-jeP8bwslNuR4B32qLU4
+Job openapi set apiUrl = http://127.0.0.1:8000/openapi.json
+Job openapi set context = api
+Job spider set context = web
+Job spider set maxDuration = 2
+Job spider set context = api
+Job spider set maxDuration = 2
+Job activeScan set context = api
+Job activeScan set maxScanDurationInMins = 8
+Job report set template = traditional-html
+Job report set reportDir = F:/proyect IA cancer/security/zap
+Job report set reportFile = zap_final.html
+Job report set reportTitle = MammoAI - OWASP ZAP (final)
+Job report set template = traditional-json
+Job report set reportDir = F:/proyect IA cancer/security/zap
+Job report set reportFile = zap_final.json
+Job replacer started
+Job replacer finished, time taken: 00:00:00
+Job openapi started
+Job openapi added 20 URLs
+Job openapi finished, time taken: 00:00:00
+Job spider started
+Job spider requesting URL http://127.0.0.1:8501
+Job spider found 95 URLs
+Job spider finished, time taken: 00:00:05
+Job spider started
+Job spider requesting URL http://127.0.0.1:8000
+Job spider error accessing URL http://127.0.0.1:8000 status code returned : 404 expected 200
+Job spider found 29 URLs
+Job spider finished, time taken: 00:00:00
+Job passiveScan-wait started
+Job passiveScan-wait finished, time taken: 00:00:22
+Job activeScan started
+Job activeScan finished, time taken: 00:00:28
+Job passiveScan-wait started
+Job passiveScan-wait finished, time taken: 00:00:01
+Job report started
+Job report generated report F:\proyect IA cancer\security\zap\zap_final.html
+Job report finished, time taken: 00:00:00
+Job report started
+Job report generated report F:\proyect IA cancer\security\zap\zap_final.json
+Job report finished, time taken: 00:00:00
+Automation plan warnings:
+	Job spider error accessing URL http://127.0.0.1:8000 status code returned : 404 expected 200
+[Medio] CSP: style-src unsafe-inline · http://127.0.0.1:8501
+[Medio] CSP: script-src unsafe-inline · http://127.0.0.1:8501
+[Medio] CSP: script-src unsafe-eval · http://127.0.0.1:8501
+[Bajo] Timestamp Disclosure - Unix · http://127.0.0.1:8501
+[Informativo] User Agent Fuzzer · http://127.0.0.1:8000
+[Informativo] Modern Web Application · http://127.0.0.1:8501
+[Informativo] Information Disclosure - Suspicious Comments · http://127.0.0.1:8501
+[Informativo] Authentication Request Identified · http://127.0.0.1:8000

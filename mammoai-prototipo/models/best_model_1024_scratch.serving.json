@@ -1,0 +1,770 @@
+{
+  "sha256": "9bbd8af479b2d2522a08588acc53c7e48c8a994672e73927f80ed5e69e32c5bd",
+  "architecture": "efficientnet_b3",
+  "classes": [
+    "Normal",
+    "Benigno",
+    "Maligno"
+  ],
+  "validated": true,
+  "input_size": 1024,
+  "preprocessing": {
+    "resize": [
+      1024,
+      1024
+    ],
+    "apply_clahe": true,
+    "clahe_clip_limit": 2.0,
+    "clahe_tile_grid": [
+      8,
+      8
+    ],
+    "normalize_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "normalize_std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "decision_rule": "argmax_p_over_threshold",
+  "class_thresholds": {
+    "Normal": 0.3783012926578522,
+    "Benigno": 0.458463191986084
+  },
+  "tta": true,
+  "source_metrics": "outputs/evaluation/metrics.json",
+  "operating_points": [
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.05,
+      "sensitivity": 1.0,
+      "specificity": 0.09764309764309764
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.06,
+      "sensitivity": 0.9954545454545455,
+      "specificity": 0.1414141414141414
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.07,
+      "sensitivity": 0.990909090909091,
+      "specificity": 0.15824915824915825
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.08,
+      "sensitivity": 0.990909090909091,
+      "specificity": 0.20875420875420875
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.09,
+      "sensitivity": 0.990909090909091,
+      "specificity": 0.24915824915824916
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.1,
+      "sensitivity": 0.9863636363636363,
+      "specificity": 0.2996632996632997
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.11,
+      "sensitivity": 0.9818181818181818,
+      "specificity": 0.3164983164983165
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.12,
+      "sensitivity": 0.9772727272727273,
+      "specificity": 0.3367003367003367
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.13,
+      "sensitivity": 0.9681818181818181,
+      "specificity": 0.3569023569023569
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.14,
+      "sensitivity": 0.9636363636363636,
+      "specificity": 0.3838383838383838
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.15,
+      "sensitivity": 0.9636363636363636,
+      "specificity": 0.3939393939393939
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.16,
+      "sensitivity": 0.9590909090909091,
+      "specificity": 0.4074074074074074
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.17,
+      "sensitivity": 0.9590909090909091,
+      "specificity": 0.4444444444444444
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.18,
+      "sensitivity": 0.9590909090909091,
+      "specificity": 0.468013468013468
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.19,
+      "sensitivity": 0.9590909090909091,
+      "specificity": 0.4781144781144781
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.2,
+      "sensitivity": 0.95,
+      "specificity": 0.4882154882154882
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.21,
+      "sensitivity": 0.9363636363636364,
+      "specificity": 0.5050505050505051
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.22,
+      "sensitivity": 0.9318181818181818,
+      "specificity": 0.5252525252525253
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.23,
+      "sensitivity": 0.9136363636363637,
+      "specificity": 0.5420875420875421
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.24,
+      "sensitivity": 0.9090909090909091,
+      "specificity": 0.5555555555555556
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.25,
+      "sensitivity": 0.9090909090909091,
+      "specificity": 0.5723905723905723
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.26,
+      "sensitivity": 0.9045454545454545,
+      "specificity": 0.5858585858585859
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.27,
+      "sensitivity": 0.9,
+      "specificity": 0.6026936026936027
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.28,
+      "sensitivity": 0.9,
+      "specificity": 0.6296296296296297
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.29,
+      "sensitivity": 0.8909090909090909,
+      "specificity": 0.6498316498316499
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.3,
+      "sensitivity": 0.8909090909090909,
+      "specificity": 0.67003367003367
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.31,
+      "sensitivity": 0.8818181818181818,
+      "specificity": 0.6734006734006734
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.32,
+      "sensitivity": 0.8727272727272727,
+      "specificity": 0.6835016835016835
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.33,
+      "sensitivity": 0.8727272727272727,
+      "specificity": 0.6936026936026936
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.34,
+      "sensitivity": 0.8681818181818182,
+      "specificity": 0.696969696969697
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.35,
+      "sensitivity": 0.8590909090909091,
+      "specificity": 0.7037037037037037
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.36,
+      "sensitivity": 0.8409090909090909,
+      "specificity": 0.7205387205387206
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.37,
+      "sensitivity": 0.8272727272727273,
+      "specificity": 0.734006734006734
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.38,
+      "sensitivity": 0.8181818181818182,
+      "specificity": 0.7508417508417509
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.39,
+      "sensitivity": 0.8090909090909091,
+      "specificity": 0.7710437710437711
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.4,
+      "sensitivity": 0.7954545454545454,
+      "specificity": 0.7845117845117845
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.41,
+      "sensitivity": 0.7772727272727272,
+      "specificity": 0.7912457912457912
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.42,
+      "sensitivity": 0.759090909090909,
+      "specificity": 0.8047138047138047
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.43,
+      "sensitivity": 0.7454545454545455,
+      "specificity": 0.8114478114478114
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.44,
+      "sensitivity": 0.740909090909091,
+      "specificity": 0.8249158249158249
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.45,
+      "sensitivity": 0.7363636363636363,
+      "specificity": 0.8282828282828283
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.46,
+      "sensitivity": 0.7045454545454546,
+      "specificity": 0.835016835016835
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.47,
+      "sensitivity": 0.7045454545454546,
+      "specificity": 0.8451178451178452
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.48,
+      "sensitivity": 0.7045454545454546,
+      "specificity": 0.8552188552188552
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.49,
+      "sensitivity": 0.6909090909090909,
+      "specificity": 0.8619528619528619
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.5,
+      "sensitivity": 0.6863636363636364,
+      "specificity": 0.8619528619528619
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.51,
+      "sensitivity": 0.6727272727272727,
+      "specificity": 0.8653198653198653
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.52,
+      "sensitivity": 0.6727272727272727,
+      "specificity": 0.8686868686868687
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.53,
+      "sensitivity": 0.6681818181818182,
+      "specificity": 0.8787878787878788
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.54,
+      "sensitivity": 0.6636363636363637,
+      "specificity": 0.8888888888888888
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.55,
+      "sensitivity": 0.6545454545454545,
+      "specificity": 0.8888888888888888
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.56,
+      "sensitivity": 0.65,
+      "specificity": 0.8922558922558923
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.57,
+      "sensitivity": 0.6454545454545455,
+      "specificity": 0.8922558922558923
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.58,
+      "sensitivity": 0.6363636363636364,
+      "specificity": 0.8956228956228957
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.59,
+      "sensitivity": 0.6272727272727273,
+      "specificity": 0.8956228956228957
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.6,
+      "sensitivity": 0.6272727272727273,
+      "specificity": 0.9057239057239057
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.61,
+      "sensitivity": 0.6181818181818182,
+      "specificity": 0.9090909090909091
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.62,
+      "sensitivity": 0.6181818181818182,
+      "specificity": 0.9124579124579124
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.63,
+      "sensitivity": 0.6136363636363636,
+      "specificity": 0.9124579124579124
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.64,
+      "sensitivity": 0.6045454545454545,
+      "specificity": 0.9124579124579124
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.65,
+      "sensitivity": 0.6,
+      "specificity": 0.9124579124579124
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.66,
+      "sensitivity": 0.5909090909090909,
+      "specificity": 0.9124579124579124
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.67,
+      "sensitivity": 0.5909090909090909,
+      "specificity": 0.9124579124579124
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.68,
+      "sensitivity": 0.5909090909090909,
+      "specificity": 0.9124579124579124
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.69,
+      "sensitivity": 0.5772727272727273,
+      "specificity": 0.9158249158249159
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.7,
+      "sensitivity": 0.5727272727272728,
+      "specificity": 0.9158249158249159
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.71,
+      "sensitivity": 0.5681818181818182,
+      "specificity": 0.9158249158249159
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.72,
+      "sensitivity": 0.5636363636363636,
+      "specificity": 0.9225589225589226
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.73,
+      "sensitivity": 0.5590909090909091,
+      "specificity": 0.9225589225589226
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.74,
+      "sensitivity": 0.5454545454545454,
+      "specificity": 0.9225589225589226
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.75,
+      "sensitivity": 0.5409090909090909,
+      "specificity": 0.9225589225589226
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.76,
+      "sensitivity": 0.5363636363636364,
+      "specificity": 0.9259259259259259
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.77,
+      "sensitivity": 0.5227272727272727,
+      "specificity": 0.9259259259259259
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.78,
+      "sensitivity": 0.5227272727272727,
+      "specificity": 0.9259259259259259
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.79,
+      "sensitivity": 0.5136363636363637,
+      "specificity": 0.9292929292929293
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.8,
+      "sensitivity": 0.5136363636363637,
+      "specificity": 0.9326599326599326
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.81,
+      "sensitivity": 0.509090909090909,
+      "specificity": 0.936026936026936
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.82,
+      "sensitivity": 0.5,
+      "specificity": 0.936026936026936
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.83,
+      "sensitivity": 0.4954545454545455,
+      "specificity": 0.9494949494949495
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.84,
+      "sensitivity": 0.4818181818181818,
+      "specificity": 0.9494949494949495
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.85,
+      "sensitivity": 0.4772727272727273,
+      "specificity": 0.9494949494949495
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.86,
+      "sensitivity": 0.4772727272727273,
+      "specificity": 0.9528619528619529
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.87,
+      "sensitivity": 0.4681818181818182,
+      "specificity": 0.9528619528619529
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.88,
+      "sensitivity": 0.4636363636363636,
+      "specificity": 0.9528619528619529
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.89,
+      "sensitivity": 0.4636363636363636,
+      "specificity": 0.9528619528619529
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.9,
+      "sensitivity": 0.4636363636363636,
+      "specificity": 0.9562289562289562
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.91,
+      "sensitivity": 0.4590909090909091,
+      "specificity": 0.9629629629629629
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.92,
+      "sensitivity": 0.45454545454545453,
+      "specificity": 0.9663299663299664
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.93,
+      "sensitivity": 0.45454545454545453,
+      "specificity": 0.9663299663299664
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.94,
+      "sensitivity": 0.45454545454545453,
+      "specificity": 0.9663299663299664
+    },
+    {
+      "split": "validation",
+      "n": 517,
+      "dataset_hash": "98ac41c481a1f7b93349627c13ad45bac9c687ad482424a9ec2f6517b43764cc",
+      "threshold": 0.95,
+      "sensitivity": 0.4409090909090909,
+      "specificity": 0.9663299663299664
+    }
+  ]
+}

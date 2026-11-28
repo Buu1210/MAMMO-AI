@@ -1,0 +1,56 @@
+{
+  "requisito": "4.1 tiempo desde el envío hasta el resultado < 10 s",
+  "condiciones": {
+    "gpu": "CPU",
+    "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "modelo": "best_model_1024_scratch.pth",
+    "tta": true,
+    "imagenes": 5,
+    "fuente": "data/splits/test.csv",
+    "carga_modelo_ms_una_vez": 901.2
+  },
+  "etapas": {
+    "decodificar": {
+      "mediana_ms": 18.2,
+      "p95_ms": 35.8,
+      "max_ms": 39.6
+    },
+    "inferencia_tta": {
+      "mediana_ms": 2342.7,
+      "p95_ms": 2930.2,
+      "max_ms": 3076.6
+    },
+    "gradcam": {
+      "mediana_ms": 1145.6,
+      "p95_ms": 1295.9,
+      "max_ms": 1332.0
+    },
+    "imagenes": {
+      "mediana_ms": 103.7,
+      "p95_ms": 122.3,
+      "max_ms": 125.0
+    },
+    "reporte_datos": {
+      "mediana_ms": 22.6,
+      "p95_ms": 36.3,
+      "max_ms": 39.0
+    },
+    "pdf": {
+      "mediana_ms": 729.3,
+      "p95_ms": 1064.9,
+      "max_ms": 1103.9
+    },
+    "total_sin_pdf": {
+      "mediana_ms": 3590.2,
+      "p95_ms": 4395.3,
+      "max_ms": 4585.7
+    },
+    "total_con_pdf": {
+      "mediana_ms": 4362.9,
+      "p95_ms": 5304.9,
+      "max_ms": 5494.5
+    }
+  },
+  "cumple_10s_p95": true,
+  "nota": "El PDF se genera bajo demanda (botón o API), fuera del tiempo de respuesta del análisis."
+}

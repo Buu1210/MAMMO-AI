@@ -1,0 +1,12 @@
+flowchart TD
+    A["Administración"] --> U["Usuarios y accesos<br/>crear cuenta · cambiar rol · desactivar<br/>restablecer 2 pasos · exportar revisiones"]
+    A --> S["Asignación de estudios<br/>estudio → paciente + profesional"]
+    A --> CF["Configuración del sistema"]
+    A --> AU["Auditoría<br/>filtrar · exportar"]
+    CF --> M{"Modelo y punto operativo"}
+    M --> EL["Solo checkpoints elegibles<br/>manifiesto .serving.json + catálogo"]
+    EL --> UM["Elegir modelo + umbral de Maligno<br/>ver sensibilidad/especificidad en validación"]
+    UM --> AP["Motivo + confirmar<br/>→ Validar carga y aplicar"]
+    AP --> OK["Nuevas inferencias usan el modelo<br/>historial no cambia · queda en auditoría"]
+    CF --> DI["Recepción DICOM<br/>comprobar puerto"]
+    CF --> BK["Copia de seguridad de la base"]

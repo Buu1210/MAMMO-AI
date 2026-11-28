@@ -1,0 +1,16 @@
+flowchart TD
+    subgraph Entrada["1 · Llega el estudio"]
+        E1["Paciente lo envía<br/>desde su portal"]
+        E2["Profesional lo carga<br/>en la estación médica"]
+        E3["PACS lo envía<br/>por DICOM"]
+    end
+    E1 & E2 & E3 --> AS["2 · Asignado a un médico<br/>(o lo asigna administración)"]
+    AS --> AN["3 · Analizar imagen<br/>preprocesa · IA con TTA · regla argmax(p/umbral)<br/>mapa Grad-CAM · pre-reporte PDF"]
+    AN --> LE["4 · Lectura del médico<br/>primero sin IA · luego 'Revelar resultados'"]
+    LE --> RV["5 · Revisión y publicación<br/>dictamen del médico (clasificación, densidad, BI-RADS)"]
+    RV --> VI{"¿Tiene cuenta<br/>paciente vinculada?"}
+    VI -- No --> VA["Administración vincula<br/>tras verificar identidad"] --> PU
+    VI -- Sí --> PU["6 · Publicar resumen claro<br/>+ próximos pasos"]
+    PU --> PA["7 · Paciente lo ve en 'Mis estudios'<br/>y descarga su PDF de una página"]
+    AN & RV & PU & PA -.-> AU[("Auditoría inmutable")]
+    RV -.-> ME["Métricas: concordancia IA vs médico"]

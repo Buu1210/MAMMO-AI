@@ -1,0 +1,1584 @@
+/* ============================================================
+   MammoAI — Lumen Digital (Fase E)
+   Superficie "Papel" (valores por defecto).
+
+   La superficie "Sala" (visor oscuro) se aplica inyectando
+   app/static/css/sala.css DESPUES de este archivo; ese archivo
+   solo redefine variables en :root, por lo que las reglas de
+   componentes no se duplican ni se contaminan entre superficies.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+/* -- Tokens: superficie Papel -- */
+:root {
+    /* Superficies */
+    --lmd-bg: #F7F4EC;
+    --lmd-surface: #FFFFFF;
+    --lmd-surface-2: #F1ECE0;
+    /* Tinta */
+    --lmd-ink: #1C2430;
+    --lmd-ink-2: #4A5568;
+    --lmd-ink-3: #5D6878;
+    /* Lineas */
+    --lmd-line: #E3DCCB;
+    --lmd-line-strong: #8F8668;
+    --lmd-line-stronger: #7A7155;
+    /* Acento */
+    --lmd-accent: #0E7C86;
+    --lmd-accent-text: #0B6B73;
+    --lmd-accent-tint: #E3F0F1;
+    --lmd-btn-text: #FFFFFF;
+    --lmd-focus: #0B6B73;
+    --lmd-focus-ring: rgba(11, 107, 115, 0.28);
+    /* Semanticos de clase */
+    --lmd-normal-text: #54705A;
+    --lmd-normal-fill: #5F7A61;
+    --lmd-benigno-text: #8C5B14;
+    --lmd-benigno-fill: #B7791F;
+    --lmd-maligno-text: #B3372E;
+    --lmd-maligno-fill: #B3372E;
+    /* Riesgo */
+    --lmd-risk-bajo: #54705A;
+    --lmd-risk-moderado: #8C5B14;
+    --lmd-risk-alto: #B3372E;
+    --lmd-risk-muyalto: #8C2020;
+    /* BI-RADS 0-6 */
+    --lmd-birads-0: #6B7686;
+    --lmd-birads-1: #54705A;
+    --lmd-birads-2: #2A9D8F;
+    --lmd-birads-3: #B7791F;
+    --lmd-birads-4: #9E2C26;
+    --lmd-birads-5: #8C2020;
+    --lmd-birads-6: #5E4B8B;
+    /* ACR (paleta categorica, no ordinal) */
+    --lmd-acr-a: #0B6B73;
+    --lmd-acr-b: #B7791F;
+    --lmd-acr-c: #5E4B8B;
+    --lmd-acr-d: #2A9D8F;
+    /* Banner demo */
+    --lmd-demo-bg: #F5E7C4;
+    --lmd-demo-text: #7A4D05;
+    --lmd-demo-accent: #B7791F;
+    /* Tipografia */
+    --lmd-font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --lmd-font-ui: 'Public Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    --lmd-font-mono: 'IBM Plex Mono', Consolas, 'Courier New', monospace;
+    --lmd-font-icon: 'Material Symbols Rounded', 'Segoe UI Symbol', sans-serif;
+    /* Escala y radios */
+    --lmd-space-1: 4px;
+    --lmd-space-2: 8px;
+    --lmd-space-3: 12px;
+    --lmd-space-4: 16px;
+    --lmd-space-5: 24px;
+    --lmd-space-6: 32px;
+    --lmd-space-7: 40px;
+    --lmd-space-8: 64px;
+    --lmd-radius-sm: 6px;
+    --lmd-radius-md: 8px;
+    --lmd-radius-lg: 12px;
+    /* Movimiento */
+    --lmd-ease-out: 120ms ease-out;
+    --lmd-ease-in: 180ms ease-in;
+    /* Sombras */
+    --lmd-shadow-sm: 0 1px 2px rgba(28, 36, 48, 0.06);
+    --lmd-shadow-md: 0 2px 8px rgba(28, 36, 48, 0.10);
+    --lmd-shadow-lg: 0 8px 24px rgba(28, 36, 48, 0.14);
+}
+
+/* -- Base -- */
+html, body, [class*="css"] {
+    font-family: var(--lmd-font-ui) !important;
+}
+
+.stApp {
+    background: var(--lmd-bg) !important;
+}
+
+::selection {
+    background: var(--lmd-accent-tint);
+}
+
+code, pre, .stCode {
+    font-family: var(--lmd-font-mono) !important;
+}
+
+a {
+    color: var(--lmd-accent-text) !important;
+}
+
+/* -- Encabezados -- */
+.stApp h1, .stApp h2, .stApp h3 {
+    font-family: var(--lmd-font-display) !important;
+    color: var(--lmd-ink) !important;
+    letter-spacing: 0.01em !important;
+}
+
+.stApp h4, .stApp h5, .stApp h6 {
+    color: var(--lmd-ink) !important;
+}
+
+/* -- Texto de parrafos y listas (excluye alertas y captions) -- */
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li {
+    color: var(--lmd-ink);
+}
+
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] li,
+[data-testid="stAlert"] strong {
+    color: inherit !important;
+}
+
+/* -- Captions -- */
+[data-testid="stCaptionContainer"],
+[data-testid="stCaptionContainer"] p,
+small {
+    color: var(--lmd-ink-3) !important;
+}
+
+/* -- Divisores -- */
+hr[data-testid="stDivider"],
+[data-testid="stDivider"] {
+    border-color: var(--lmd-line) !important;
+}
+
+/* -- Encabezado de aplicacion (.app-header) -- */
+.app-header {
+    padding: var(--lmd-space-4) 0 var(--lmd-space-5);
+    border-bottom: 1px solid var(--lmd-line);
+    margin-bottom: var(--lmd-space-6);
+}
+
+.app-header h1 {
+    font-family: var(--lmd-font-display) !important;
+    color: var(--lmd-ink) !important;
+    font-size: 2.25rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.01em !important;
+    margin-bottom: var(--lmd-space-2) !important;
+}
+
+.app-header .header-icon {
+    font-family: var(--lmd-font-icon) !important;
+    color: var(--lmd-accent-text) !important;
+    font-size: 1.9rem;
+    vertical-align: -0.18em;
+    margin-right: var(--lmd-space-3);
+}
+
+.app-header p {
+    color: var(--lmd-ink-2);
+    font-size: 1rem;
+}
+
+/* -- Sidebar -- */
+section[data-testid="stSidebar"] {
+    background: var(--lmd-surface) !important;
+    border-right: 1px solid var(--lmd-line) !important;
+}
+
+section[data-testid="stSidebar"] .stRadio label,
+section[data-testid="stSidebar"] .stCheckbox label {
+    color: var(--lmd-ink) !important;
+    padding: var(--lmd-space-2) var(--lmd-space-3) !important;
+    border-radius: var(--lmd-radius-sm) !important;
+    transition: background var(--lmd-ease-out);
+}
+
+section[data-testid="stSidebar"] .stRadio label:hover {
+    background: var(--lmd-accent-tint) !important;
+}
+
+/* -- Tarjetas de navegacion (.metric-card) -- */
+.metric-card {
+    background: var(--lmd-surface);
+    border: 1px solid var(--lmd-line);
+    border-radius: var(--lmd-radius-lg);
+    padding: var(--lmd-space-5);
+    box-shadow: var(--lmd-shadow-sm);
+    transition: border-color var(--lmd-ease-out),
+                transform var(--lmd-ease-out),
+                box-shadow var(--lmd-ease-out);
+    margin-bottom: var(--lmd-space-3);
+}
+
+.metric-card:hover {
+    border-color: var(--lmd-accent-text);
+    transform: translateY(-2px);
+    box-shadow: var(--lmd-shadow-md);
+}
+
+.metric-card .metric-value {
+    font-family: var(--lmd-font-icon) !important;
+    font-size: 2rem;
+    color: var(--lmd-accent-text);
+    margin-bottom: var(--lmd-space-2);
+}
+
+.metric-card .metric-label {
+    font-family: var(--lmd-font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--lmd-ink);
+    margin-bottom: var(--lmd-space-3);
+}
+
+/* -- Metricas de Streamlit -- */
+div[data-testid="stMetric"] {
+    background: var(--lmd-surface) !important;
+    border: 1px solid var(--lmd-line) !important;
+    border-radius: var(--lmd-radius-lg) !important;
+    padding: var(--lmd-space-4) var(--lmd-space-4) !important;
+    box-shadow: var(--lmd-shadow-sm) !important;
+    transition: border-color var(--lmd-ease-out),
+                box-shadow var(--lmd-ease-out);
+}
+
+div[data-testid="stMetric"]:hover {
+    border-color: var(--lmd-line-stronger) !important;
+    box-shadow: var(--lmd-shadow-md) !important;
+}
+
+div[data-testid="stMetricLabel"] {
+    color: var(--lmd-ink-3) !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.08em !important;
+}
+
+div[data-testid="stMetricValue"] {
+    color: var(--lmd-ink) !important;
+    font-family: var(--lmd-font-mono) !important;
+    font-weight: 600 !important;
+    font-size: 1.5rem !important;
+}
+
+div[data-testid="stMetricDelta"] {
+    font-weight: 500 !important;
+}
+
+/* -- Botones -- */
+/* El texto vive en un <p> que heredaba la tinta general (contraste 3.2:1
+   sobre el acento). Se fuerza a heredar el color del botón. */
+.stButton > button p,
+.stDownloadButton > button p,
+button[data-testid$="FormSubmit"] p {
+    color: inherit !important;
+}
+
+.stButton > button,
+.stDownloadButton > button,
+button[data-testid="stBaseButton-secondaryFormSubmit"],
+button[data-testid="stBaseButton-primaryFormSubmit"] {
+    background: var(--lmd-accent) !important;
+    color: var(--lmd-btn-text) !important;
+    border: 1px solid var(--lmd-accent) !important;
+    border-radius: var(--lmd-radius-md) !important;
+    padding: 10px 20px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.02em !important;
+    box-shadow: var(--lmd-shadow-sm) !important;
+    transition: filter var(--lmd-ease-out),
+                transform var(--lmd-ease-out);
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover,
+button[data-testid="stBaseButton-secondaryFormSubmit"]:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+}
+
+.stButton > button:active,
+.stDownloadButton > button:active {
+    transform: none;
+}
+
+/* -- Enlaces de pagina (.stPageLink) -- */
+[data-testid="stPageLink"] {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--lmd-line-strong) !important;
+    border-radius: var(--lmd-radius-md) !important;
+    padding: 8px 14px !important;
+    color: var(--lmd-accent-text) !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    transition: background var(--lmd-ease-out),
+                border-color var(--lmd-ease-out);
+}
+
+[data-testid="stPageLink"]:hover {
+    background: var(--lmd-accent-tint) !important;
+    border-color: var(--lmd-accent-text) !important;
+}
+
+/* -- File uploader -- */
+[data-testid="stFileUploader"] {
+    color: var(--lmd-ink) !important;
+}
+
+[data-testid="stFileUploaderDropzone"] {
+    border: 2px dashed var(--lmd-line-stronger) !important;
+    border-radius: var(--lmd-radius-lg) !important;
+    background: var(--lmd-surface) !important;
+    padding: var(--lmd-space-5) !important;
+    transition: border-color var(--lmd-ease-out),
+                background var(--lmd-ease-out);
+}
+
+[data-testid="stFileUploaderDropzone"]:hover {
+    border-color: var(--lmd-accent-text) !important;
+    background: var(--lmd-accent-tint) !important;
+}
+
+[data-testid="stFileUploaderDropzoneInstructions"] {
+    color: var(--lmd-ink-2) !important;
+}
+
+[data-testid="stFileUploaderFileInfo"] {
+    color: var(--lmd-ink-3) !important;
+}
+
+/* -- Campos de entrada -- */
+.stTextInput input,
+.stNumberInput input,
+.stTextArea textarea,
+.stDateInput input,
+.stTimeInput input {
+    background: var(--lmd-surface) !important;
+    color: var(--lmd-ink) !important;
+    border: 1px solid var(--lmd-line-strong) !important;
+    border-radius: var(--lmd-radius-sm) !important;
+    font-family: var(--lmd-font-ui) !important;
+}
+
+.stTextInput input::placeholder,
+.stNumberInput input::placeholder,
+.stTextArea textarea::placeholder {
+    color: var(--lmd-ink-3) !important;
+}
+
+.stTextInput input:focus,
+.stNumberInput input:focus,
+.stTextArea textarea:focus {
+    border-color: var(--lmd-accent-text) !important;
+    box-shadow: 0 0 0 3px var(--lmd-focus-ring) !important;
+}
+
+/* -- Selectbox y multiselect -- */
+[data-testid="stSelectbox"] [role="combobox"] {
+    background: var(--lmd-surface) !important;
+    border: 1px solid var(--lmd-line-strong) !important;
+    border-radius: var(--lmd-radius-sm) !important;
+    color: var(--lmd-ink) !important;
+}
+
+[data-testid="stSelectboxVirtualDropdown"] {
+    background: var(--lmd-surface-2) !important;
+    color: var(--lmd-ink) !important;
+    border: 1px solid var(--lmd-line-strong) !important;
+    border-radius: var(--lmd-radius-sm) !important;
+}
+
+[data-testid="stSelectboxVirtualDropdown"] [role="option"] {
+    color: var(--lmd-ink) !important;
+    background: transparent !important;
+}
+
+[data-testid="stSelectboxVirtualDropdown"] [role="option"]:hover {
+    background: var(--lmd-surface) !important;
+}
+
+[data-testid="stMultiSelect"] input {
+    color: var(--lmd-ink) !important;
+}
+
+/* -- Radio, checkbox y toggle -- */
+.stRadio label,
+.stCheckbox label,
+[data-testid="stToggle"] {
+    color: var(--lmd-ink) !important;
+}
+
+/* -- Tabs -- */
+.stTabs [data-testid="stTab"] {
+    color: var(--lmd-ink-2) !important;
+    font-weight: 500;
+    padding: var(--lmd-space-2) var(--lmd-space-4) !important;
+    border-radius: var(--lmd-radius-sm) var(--lmd-radius-sm) 0 0 !important;
+}
+
+.stTabs [data-testid="stTab"]:hover {
+    color: var(--lmd-ink) !important;
+    background: var(--lmd-accent-tint) !important;
+}
+
+.stTabs [data-testid="stTab"][aria-selected="true"] {
+    color: var(--lmd-accent-text) !important;
+    font-weight: 600;
+    background: var(--lmd-surface) !important;
+}
+
+.stTabs [data-testid="stTab"][aria-selected="true"]::after {
+    background-color: var(--lmd-accent) !important;
+}
+
+/* -- Alertas (conservan colores semanticos de Streamlit) -- */
+[data-testid="stAlert"] {
+    border-radius: var(--lmd-radius-md) !important;
+    box-shadow: var(--lmd-shadow-sm) !important;
+}
+
+/* -- Expanders -- */
+[data-testid="stExpander"] {
+    border: 1px solid var(--lmd-line) !important;
+    border-radius: var(--lmd-radius-md) !important;
+    background: var(--lmd-surface) !important;
+}
+
+[data-testid="stExpander"] summary {
+    color: var(--lmd-ink) !important;
+    font-weight: 600 !important;
+}
+
+/* -- Tablas -- */
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--lmd-line) !important;
+    border-radius: var(--lmd-radius-md) !important;
+    overflow: hidden !important;
+}
+
+/* -- Formularios -- */
+[data-testid="stForm"] {
+    background: var(--lmd-surface) !important;
+    border: 1px solid var(--lmd-line) !important;
+    border-radius: var(--lmd-radius-md) !important;
+    padding: var(--lmd-space-4) !important;
+}
+
+/* -- Imagenes (visor) -- */
+[data-testid="stImageContainer"] {
+    background: var(--lmd-surface) !important;
+    border: 1px solid var(--lmd-line) !important;
+    border-radius: var(--lmd-radius-md) !important;
+    padding: var(--lmd-space-2) !important;
+}
+
+/* -- Graficos -- */
+[data-testid="stPlotlyChart"] {
+    border-radius: var(--lmd-radius-md) !important;
+}
+
+/* -- Banner demo -- */
+.demo-banner {
+    background: var(--lmd-demo-bg) !important;
+    color: var(--lmd-demo-text) !important;
+    border: 1px solid var(--lmd-demo-accent);
+    border-left: 4px solid var(--lmd-demo-accent);
+    border-radius: var(--lmd-radius-md);
+    padding: var(--lmd-space-3) var(--lmd-space-4);
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: var(--lmd-space-4);
+}
+
+.demo-banner .material-symbols-rounded {
+    font-family: var(--lmd-font-icon) !important;
+    font-size: 1.1rem;
+    vertical-align: -0.2em;
+    margin-right: var(--lmd-space-2);
+}
+
+/* -- Gauge de confianza -- */
+.confidence-gauge {
+    display: flex;
+    align-items: center;
+    gap: var(--lmd-space-3);
+    padding: var(--lmd-space-3) var(--lmd-space-4);
+    background: var(--lmd-surface);
+    border: 1px solid var(--lmd-line);
+    border-radius: var(--lmd-radius-md);
+}
+
+.confidence-gauge .gauge-bar {
+    flex: 1;
+    height: 12px;
+    background: var(--lmd-surface-2);
+    border: 1px solid var(--lmd-line);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.confidence-gauge .gauge-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 400ms var(--lmd-ease-out);
+}
+
+.confidence-gauge .gauge-label {
+    font-family: var(--lmd-font-mono);
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--lmd-ink);
+    min-width: 60px;
+    text-align: right;
+}
+
+/* -- Barra de riesgo -- */
+.risk-bar-container {
+    background: var(--lmd-surface-2);
+    border: 1px solid var(--lmd-line);
+    border-radius: var(--lmd-radius-lg);
+    height: 18px;
+    overflow: hidden;
+    margin: var(--lmd-space-2) 0;
+}
+
+.risk-bar-fill {
+    height: 100%;
+    border-radius: var(--lmd-radius-lg);
+    transition: width 400ms var(--lmd-ease-out);
+    background: var(--lmd-accent);
+}
+
+/* -- Barras de probabilidad por clase -- */
+.lmd-prob-row {
+    display: flex;
+    align-items: center;
+    gap: var(--lmd-space-3);
+    margin: var(--lmd-space-2) 0;
+}
+
+.lmd-prob-label {
+    flex: 0 0 88px;
+    font-weight: 500;
+    font-size: 0.92rem;
+    color: var(--lmd-ink-2);
+}
+
+.lmd-prob-row.is-predicted .lmd-prob-label {
+    color: var(--lmd-ink);
+    font-weight: 700;
+}
+
+.lmd-prob-track {
+    flex: 1;
+    height: 12px;
+    background: var(--lmd-surface-2);
+    border: 1px solid var(--lmd-line);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.lmd-prob-fill {
+    height: 100%;
+    border-radius: 5px;
+    transition: width 400ms var(--lmd-ease-out);
+}
+
+.lmd-prob-value {
+    flex: 0 0 56px;
+    text-align: right;
+    font-family: var(--lmd-font-mono);
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--lmd-ink);
+}
+
+/* -- Tarjeta BI-RADS (color de fondo desde backend) -- */
+.birads-card {
+    border-radius: var(--lmd-radius-lg);
+    padding: var(--lmd-space-5);
+    text-align: center;
+    box-shadow: var(--lmd-shadow-md);
+    margin: var(--lmd-space-3) 0;
+    border: 1px solid rgba(28, 36, 48, 0.08);
+}
+
+.birads-card .birads-category {
+    font-family: var(--lmd-font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.birads-card .birads-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: var(--lmd-space-2);
+}
+
+.birads-on-light .birads-category {
+    color: #1C2430;
+}
+
+.birads-on-light .birads-title {
+    color: rgba(28, 36, 48, 0.82);
+}
+
+.birads-on-dark .birads-category,
+.birads-on-dark .birads-title {
+    color: #FFFFFF;
+}
+
+.birads-on-dark .birads-title {
+    opacity: 0.92;
+}
+
+.birads-on-dark-overlay {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.22));
+}
+
+/* -- Hoja de Papel (bloque explicativo sobre Sala) -- */
+.lmd-paper-sheet {
+    background: #FFFFFF;
+    color: #1C2430;
+    border: 1px solid #E3DCCB;
+    border-radius: var(--lmd-radius-lg);
+    padding: var(--lmd-space-5);
+    box-shadow: var(--lmd-shadow-lg);
+    margin: var(--lmd-space-4) 0;
+}
+
+.lmd-paper-sheet h1,
+.lmd-paper-sheet h2,
+.lmd-paper-sheet h3,
+.lmd-paper-sheet h4 {
+    color: #1C2430 !important;
+}
+
+.lmd-paper-sheet p {
+    color: #4A5568 !important;
+}
+
+.lmd-paper-sheet strong {
+    color: #1C2430 !important;
+}
+
+.lmd-paper-sheet .patient-explanation {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #4A5568;
+    line-height: 1.7;
+    box-shadow: none;
+}
+
+.lmd-paper-sheet .patient-explanation h3 {
+    color: #1C2430 !important;
+    margin-bottom: var(--lmd-space-3) !important;
+}
+
+.lmd-sheet-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--lmd-space-5);
+}
+
+.lmd-sheet-col h4 {
+    margin: 0 0 var(--lmd-space-2) 0;
+}
+
+.lmd-sheet-col p {
+    margin: 0 0 var(--lmd-space-4) 0;
+}
+
+.lmd-sheet-details {
+    border-top: 1px solid #E3DCCB;
+    padding-top: var(--lmd-space-3);
+}
+
+.lmd-sheet-details summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: #1C2430;
+    padding: var(--lmd-space-2) 0;
+}
+
+.lmd-sheet-details summary:hover {
+    color: #0B6B73;
+}
+
+.lmd-sheet-details summary:focus-visible {
+    outline: 2px solid rgba(11, 107, 115, 0.28);
+    outline-offset: 2px;
+    border-radius: var(--lmd-radius-sm);
+}
+
+.lmd-sheet-details .patient-explanation {
+    margin-top: var(--lmd-space-3);
+}
+
+/* -- Encabezado superior de Streamlit -- */
+header[data-testid="stHeader"] {
+    background: var(--lmd-bg) !important;
+}
+
+/* -- Flecha de colapsar/expandir la barra lateral (se adapta a la superficie) -- */
+section[data-testid="stSidebar"] button[data-testid="stBaseButton-headerNoPadding"],
+section[data-testid="stSidebar"] button[data-testid="stBaseButton-headerNoPadding"] [data-testid="stIconMaterial"],
+button[data-testid="stExpandSidebarButton"],
+button[data-testid="stExpandSidebarButton"] [data-testid="stIconMaterial"] {
+    color: var(--lmd-ink) !important;
+}
+
+#MainMenu {visibility: hidden;}
+footer {visibility: hidden;}
+
+/* -- Foco visible (navegacion por teclado) -- */
+.stButton > button:focus-visible,
+.stDownloadButton > button:focus-visible,
+button[data-testid="stBaseButton-secondaryFormSubmit"]:focus-visible,
+[data-testid="stFileUploader"] button:focus-visible,
+.stTextInput input:focus-visible,
+.stNumberInput input:focus-visible,
+.stTextArea textarea:focus-visible,
+[data-testid="stSelectbox"] [role="combobox"]:focus-visible,
+[data-testid="stPageLink"]:focus-visible,
+[data-testid="stCheckbox"] input:focus-visible + span,
+[data-testid="stTab"]:focus-visible {
+    outline: 2px solid var(--lmd-focus) !important;
+    outline-offset: 2px !important;
+}
+
+/* -- Scrollbar -- */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--lmd-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--lmd-line-strong);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--lmd-accent);
+}
+
+/* -- Movimiento reducido -- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/* -- Responsive (solo tipografia y espaciados;
+      el apilamiento de columnas lo hace Streamlit nativo <=640px) -- */
+@media (max-width: 768px) {
+    .app-header h1 {
+        font-size: 1.75rem !important;
+    }
+
+    .metric-card .metric-value {
+        font-size: 1.6rem;
+    }
+
+    div[data-testid="stMetric"] {
+        padding: var(--lmd-space-3) var(--lmd-space-4) !important;
+    }
+
+    div[data-testid="stMetricValue"] {
+        font-size: 1.25rem !important;
+    }
+
+    .lmd-paper-sheet {
+        padding: var(--lmd-space-4);
+    }
+}
+
+@media (max-width: 640px) {
+    .app-header h1 {
+        font-size: 1.5rem !important;
+    }
+
+    .lmd-prob-label {
+        flex-basis: 70px;
+    }
+
+    .lmd-sheet-row {
+        grid-template-columns: 1fr;
+    }
+
+    .demo-banner {
+        padding: var(--lmd-space-2) var(--lmd-space-3);
+    }
+}
+
+
+/* ===== Portada Cureai + Lumen (2026-11-11) ===== */
+
+/* ============================================================
+   Portada — hero y componentes de aterrizaje
+   (estructura inspirada en plantillas SaaS de salud tipo
+   Cureai; adaptada a Lumen Digital, superficie Papel)
+   ============================================================ */
+
+/* -- Hero -- */
+.lmd-hero {
+    display: flex;
+    gap: var(--lmd-space-6);
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(140deg, #0A5459 0%, #0B6B73 55%, #0E7C86 100%);
+    border-radius: 20px;
+    padding: var(--lmd-space-7) var(--lmd-space-7);
+    margin-bottom: var(--lmd-space-6);
+    position: relative;
+    overflow: hidden;
+}
+
+.lmd-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+}
+
+.lmd-hero-inner {
+    flex: 1 1 55%;
+    position: relative;
+    z-index: 1;
+}
+
+.lmd-hero .lmd-hero-title {
+    font-family: var(--lmd-font-display) !important;
+    color: #FFFFFF !important;
+    font-size: clamp(1.9rem, 4vw, 2.9rem);
+    line-height: 1.12;
+    letter-spacing: 0 !important;
+    margin: var(--lmd-space-3) 0 var(--lmd-space-4) 0 !important;
+}
+
+.lmd-hero-sub {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-size: 1.02rem !important;
+    max-width: 34rem;
+    line-height: 1.55 !important;
+}
+
+.lmd-eyebrow {
+    font-family: var(--lmd-font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--lmd-ink-2);
+}
+
+.lmd-eyebrow-hero {
+    color: #BFE8EA;
+}
+
+.lmd-hero-ctas {
+    display: flex;
+    gap: var(--lmd-space-3);
+    margin-top: var(--lmd-space-5);
+    flex-wrap: wrap;
+}
+
+.lmd-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--lmd-space-2);
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none !important;
+    border: 1px solid transparent;
+}
+
+.lmd-cta .material-symbols-rounded {
+    font-size: 1.15rem;
+}
+
+.lmd-cta-primary {
+    background: #FFFFFF;
+    color: var(--lmd-accent-text) !important;
+}
+
+.lmd-cta-primary:hover {
+    background: var(--lmd-accent-tint);
+    color: var(--lmd-accent-text) !important;
+}
+
+.lmd-cta-ghost {
+    background: transparent;
+    color: #FFFFFF !important;
+    border-color: rgba(255, 255, 255, 0.45);
+}
+
+.lmd-cta-ghost:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF !important;
+}
+
+.lmd-cta:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 2px;
+}
+
+.lmd-hero-tags {
+    display: flex;
+    gap: var(--lmd-space-2);
+    margin-top: var(--lmd-space-5);
+    flex-wrap: wrap;
+}
+
+.lmd-tag {
+    font-family: var(--lmd-font-mono);
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    padding: 4px 12px;
+}
+
+/* -- Preview flotante del producto (hero) -- */
+.lmd-hero-visual {
+    flex: 1 1 38%;
+    position: relative;
+    z-index: 1;
+    min-width: 280px;
+    padding: var(--lmd-space-3) 0;
+}
+
+.lmd-preview-card {
+    background: var(--lmd-surface);
+    border-radius: var(--lmd-radius-lg);
+    padding: var(--lmd-space-5);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    max-width: 340px;
+    margin: 0 auto;
+}
+
+.lmd-preview-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--lmd-space-2);
+    margin-bottom: var(--lmd-space-4);
+}
+
+.lmd-preview-title {
+    font-family: var(--lmd-font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--lmd-ink-2);
+}
+
+.lmd-preview-chip {
+    font-family: var(--lmd-font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--lmd-demo-text);
+    background: var(--lmd-demo-bg);
+    border-radius: 999px;
+    padding: 2px 10px;
+}
+
+.lmd-hero-prob-row {
+    display: flex;
+    align-items: center;
+    gap: var(--lmd-space-3);
+    margin: var(--lmd-space-3) 0;
+}
+
+.lmd-hero-prob-label {
+    font-family: var(--lmd-font-mono);
+    font-size: 0.72rem;
+    color: var(--lmd-ink-2);
+    flex: 0 0 64px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.lmd-preview-prob {
+    flex: 1;
+    display: flex;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--lmd-surface-2);
+    overflow: hidden;
+}
+
+.lmd-preview-prob span {
+    display: block;
+    height: 100%;
+}
+
+.lmd-preview-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: var(--lmd-space-4);
+}
+
+.lmd-birads-chip {
+    font-family: var(--lmd-font-mono);
+    font-weight: 600;
+    font-size: 0.78rem;
+    color: #FFFFFF;
+    background: var(--lmd-birads-4);
+    border-radius: var(--lmd-radius-sm);
+    padding: 4px 10px;
+}
+
+.lmd-preview-note {
+    font-size: 0.72rem;
+    color: var(--lmd-ink-3);
+    font-family: var(--lmd-font-mono);
+}
+
+.lmd-preview-float {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--lmd-surface);
+    border: 1px solid var(--lmd-line);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--lmd-ink);
+    box-shadow: var(--lmd-shadow-md);
+    white-space: nowrap;
+}
+
+.lmd-preview-float .material-symbols-rounded {
+    font-size: 1rem;
+    color: var(--lmd-accent);
+}
+
+.lmd-float-top {
+    top: 0;
+    right: 2%;
+}
+
+.lmd-float-bottom {
+    bottom: 0;
+    left: 2%;
+}
+
+/* -- Franja de estado -- */
+.lmd-stats-strip {
+    display: flex;
+    gap: var(--lmd-space-6);
+    flex-wrap: wrap;
+    background: var(--lmd-surface);
+    border: 1px solid var(--lmd-line);
+    border-radius: var(--lmd-radius-lg);
+    padding: var(--lmd-space-5);
+    margin-bottom: var(--lmd-space-7);
+    box-shadow: var(--lmd-shadow-sm);
+}
+
+.lmd-stat {
+    flex: 1 1 140px;
+    border-left: 1px solid var(--lmd-line);
+    padding-left: var(--lmd-space-5);
+}
+
+.lmd-stat:first-child {
+    border-left: none;
+    padding-left: 0;
+}
+
+.lmd-stat-num {
+    font-family: var(--lmd-font-mono);
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--lmd-ink);
+}
+
+.lmd-stat-label {
+    font-size: 0.78rem;
+    color: var(--lmd-ink-2);
+    margin-top: 2px;
+}
+
+/* -- Encabezados de sección -- */
+.lmd-section-head {
+    margin: var(--lmd-space-7) 0 var(--lmd-space-4) 0;
+}
+
+.lmd-section-head h2 {
+    margin: 2px 0 0 0 !important;
+}
+
+/* -- Tarjetas de módulo -- */
+.lmd-module-card {
+    background: var(--lmd-surface);
+    border: 1px solid var(--lmd-line);
+    border-radius: var(--lmd-radius-lg);
+    padding: var(--lmd-space-5);
+    min-height: 240px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--lmd-shadow-sm);
+    transition: box-shadow var(--lmd-ease-out), transform var(--lmd-ease-out);
+}
+
+.lmd-module-card:hover {
+    box-shadow: var(--lmd-shadow-lg);
+    transform: translateY(-2px);
+}
+
+.lmd-module-head {
+    display: flex;
+    align-items: center;
+    gap: var(--lmd-space-3);
+}
+
+.lmd-module-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--lmd-accent-tint);
+    color: var(--lmd-accent-text);
+    font-size: 1.3rem;
+    flex: 0 0 auto;
+}
+
+.lmd-module-title {
+    font-size: 1.05rem !important;
+    margin: 0 !important;
+    color: var(--lmd-ink) !important;
+    font-family: var(--lmd-font-ui) !important;
+    font-weight: 600;
+}
+
+.lmd-module-desc {
+    font-size: 0.86rem !important;
+    color: var(--lmd-ink-2) !important;
+    line-height: 1.5 !important;
+    margin: var(--lmd-space-3) 0 var(--lmd-space-4) 0 !important;
+    flex: 1;
+}
+
+.lmd-module-preview {
+    margin-top: auto;
+    background: var(--lmd-surface-2);
+    border-radius: var(--lmd-radius-md);
+    padding: var(--lmd-space-3) var(--lmd-space-4);
+}
+
+.lmd-module-preview .lmd-preview-prob {
+    height: 6px;
+    margin: 6px 0;
+}
+
+.lmd-preview-bilat {
+    display: flex;
+    gap: 6px;
+}
+
+.lmd-preview-bilat span {
+    flex: 1;
+    height: 44px;
+    border-radius: 6px;
+    background: #FFFFFF;
+    border: 1px solid var(--lmd-line);
+    position: relative;
+}
+
+.lmd-preview-bilat span::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: 4px;
+    background: radial-gradient(circle at 50% 50%, var(--lmd-line-strong) 14%, transparent 15%);
+}
+
+.lmd-preview-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 48px;
+}
+
+.lmd-preview-chart i {
+    flex: 1;
+    border-radius: 4px 4px 0 0;
+    background: var(--lmd-accent);
+    opacity: 0.75;
+}
+
+.lmd-preview-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.lmd-preview-rows i {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--lmd-line-strong);
+    opacity: 0.5;
+}
+
+.lmd-preview-check {
+    display: flex;
+    align-items: center;
+    gap: var(--lmd-space-3);
+}
+
+.lmd-preview-check .ring {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid var(--lmd-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--lmd-accent);
+    font-size: 1.1rem;
+    flex: 0 0 auto;
+}
+
+.lmd-preview-check .lines {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.lmd-preview-check .lines i {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--lmd-line-strong);
+    opacity: 0.5;
+}
+
+/* -- Boton de modulo (page_link bajo tarjeta) -- */
+[data-testid="stMarkdownContainer"]:has(.lmd-module-card) + [data-testid="stPageLink"] {
+    display: flex !important;
+    margin-top: var(--lmd-space-3);
+}
+
+[data-testid="stMarkdownContainer"]:has(.lmd-module-card) + [data-testid="stPageLink"] a {
+    width: 100%;
+    justify-content: center;
+    border-radius: 999px;
+}
+
+/* -- Flujo de trabajo -- */
+.lmd-flow-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--lmd-space-4);
+}
+
+.lmd-flow-step {
+    display: flex;
+    flex-direction: column;
+    gap: var(--lmd-space-2);
+    background: var(--lmd-surface);
+    border: 1px solid var(--lmd-line);
+    border-radius: var(--lmd-radius-lg);
+    padding: var(--lmd-space-4);
+    text-decoration: none !important;
+    box-shadow: var(--lmd-shadow-sm);
+    transition: box-shadow var(--lmd-ease-out), transform var(--lmd-ease-out);
+}
+
+.lmd-flow-step:hover {
+    box-shadow: var(--lmd-shadow-lg);
+    transform: translateY(-2px);
+}
+
+.lmd-flow-step:focus-visible {
+    outline: 2px solid var(--lmd-focus);
+    outline-offset: 2px;
+}
+
+.lmd-flow-num {
+    font-family: var(--lmd-font-display);
+    font-size: 1.5rem;
+    color: var(--lmd-accent);
+}
+
+.lmd-flow-title {
+    font-weight: 600;
+    color: var(--lmd-ink);
+    font-size: 0.95rem;
+}
+
+.lmd-flow-text {
+    font-size: 0.8rem;
+    color: var(--lmd-ink-2);
+    line-height: 1.45;
+}
+
+/* -- Bloque de confianza -- */
+.lmd-trust-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--lmd-space-4);
+}
+
+.lmd-trust-item {
+    background: var(--lmd-surface);
+    border: 1px solid var(--lmd-line);
+    border-radius: var(--lmd-radius-lg);
+    padding: var(--lmd-space-5);
+}
+
+.lmd-trust-item .material-symbols-rounded {
+    color: var(--lmd-accent);
+    font-size: 1.6rem;
+}
+
+.lmd-trust-item h4 {
+    margin: var(--lmd-space-3) 0 var(--lmd-space-2) 0 !important;
+    color: var(--lmd-ink) !important;
+}
+
+.lmd-trust-item p {
+    font-size: 0.85rem !important;
+    color: var(--lmd-ink-2) !important;
+    margin: 0 !important;
+    line-height: 1.5 !important;
+}
+
+/* -- Responsive portada -- */
+@media (max-width: 900px) {
+    .lmd-hero {
+        flex-direction: column;
+        align-items: stretch;
+        padding: var(--lmd-space-6);
+    }
+
+    .lmd-hero-visual {
+        min-width: 0;
+    }
+
+    .lmd-flow-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .lmd-trust-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .lmd-flow-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lmd-preview-float {
+        display: none;
+    }
+}
+
+
+/* ===== Correccion iconos ligadura + font (2026-11-11) ===== */
+.material-symbols-rounded {
+    font-family: var(--lmd-font-icon) !important;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    font-feature-settings: 'liga';
+    line-height: 1;
+}
+
+
+/* ============================================================
+   Admin — lenguaje Cureai + Lumen (2026-11-11)
+   ============================================================ */
+
+/* -- Barra de sesion -- */
+.lmd-session-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--lmd-space-3);
+    flex-wrap: wrap;
+    background: var(--lmd-surface);
+    border: 1px solid var(--lmd-line);
+    border-radius: var(--lmd-radius-lg);
+    padding: var(--lmd-space-3) var(--lmd-space-4);
+    margin-bottom: var(--lmd-space-4);
+}
+
+.lmd-session-bar .material-symbols-rounded {
+    color: var(--lmd-accent);
+    font-size: 1.3rem;
+}
+
+.lmd-session-label {
+    font-family: var(--lmd-font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--lmd-ink-3);
+}
+
+.lmd-chip {
+    font-family: var(--lmd-font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--lmd-ink);
+    background: var(--lmd-surface-2);
+    border: 1px solid var(--lmd-line);
+    border-radius: 999px;
+    padding: 4px 14px;
+}
+
+.lmd-chip-role {
+    color: var(--lmd-accent-text);
+    background: var(--lmd-accent-tint);
+    border-color: var(--lmd-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.7rem;
+}
+
+/* -- Encabezados de panel -- */
+.lmd-panel-head {
+    margin: var(--lmd-space-2) 0 var(--lmd-space-4) 0;
+}
+
+.lmd-panel-head h3 {
+    margin: 4px 0 0 0 !important;
+    font-family: var(--lmd-font-display) !important;
+    color: var(--lmd-ink) !important;
+    font-size: 1.4rem !important;
+}
+
+.lmd-panel-head h4 {
+    margin: 4px 0 0 0 !important;
+    font-family: var(--lmd-font-display) !important;
+    color: var(--lmd-ink) !important;
+    font-size: 1.1rem !important;
+}
+
+/* -- Pestañas en lenguaje mono -- */
+.stTabs [data-testid=stTab] {
+    font-family: var(--lmd-font-mono) !important;
+    font-size: 0.8rem !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase;
+}
+
+
+/* ============================================================
+   Analysis — zona de carga y estado vacío (2026-11-11)
+   ============================================================ */
+
+[data-testid="stFileUploaderDropzone"] {
+    background: var(--lmd-surface) !important;
+    border: 2px dashed var(--lmd-line-strong) !important;
+    border-radius: var(--lmd-radius-lg) !important;
+    transition: border-color var(--lmd-ease-out),
+                background var(--lmd-ease-out);
+}
+
+[data-testid="stFileUploaderDropzone"]:hover {
+    border-color: var(--lmd-accent) !important;
+    background: var(--lmd-accent-tint) !important;
+}
+
+[data-testid="stFileUploaderDropzone"] button {
+    color: var(--lmd-ink) !important;
+}
+
+[data-testid="stFileUploaderDropzone"] [data-testid="stMarkdownContainer"] p {
+    color: var(--lmd-ink-2) !important;
+}
+
+.lmd-empty-state {
+    text-align: center;
+    padding: var(--lmd-space-7) var(--lmd-space-5);
+    background: var(--lmd-surface);
+    border: 1px dashed var(--lmd-line-strong);
+    border-radius: var(--lmd-radius-lg);
+    margin-bottom: var(--lmd-space-4);
+}
+
+.lmd-empty-state .material-symbols-rounded {
+    font-size: 2.4rem;
+    color: var(--lmd-accent);
+    display: block;
+    margin-bottom: var(--lmd-space-3);
+}
+
+.lmd-empty-state p {
+    color: var(--lmd-ink-2) !important;
+    font-size: 0.92rem !important;
+    margin: 0 !important;
+    line-height: 1.6 !important;
+}
+
+
+/* ============================================================
+   Dashboard — tarjetas de graficos (2026-11-11)
+   ============================================================ */
+
+[data-testid="stPlotlyChart"] {
+    background: var(--lmd-surface) !important;
+    border: 1px solid var(--lmd-line) !important;
+    border-radius: var(--lmd-radius-lg) !important;
+    padding: var(--lmd-space-3) !important;
+    box-shadow: var(--lmd-shadow-sm) !important;
+}
+
+
+/* ============================================================
+   Login — encabezado Lumen (2026-11-11)
+   ============================================================ */
+
+.lmd-login-head {
+    text-align: center;
+    max-width: 640px;
+    margin: var(--lmd-space-5) auto var(--lmd-space-4) auto;
+}
+
+.lmd-login-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto var(--lmd-space-3);
+    border-radius: 16px;
+    background: var(--lmd-accent-tint);
+    color: var(--lmd-accent-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lmd-login-icon .material-symbols-rounded {
+    font-size: 1.7rem;
+}
+
+.lmd-login-head h2 {
+    font-family: var(--lmd-font-display) !important;
+    color: var(--lmd-ink) !important;
+    font-size: 1.7rem !important;
+    margin: 4px 0 var(--lmd-space-2) 0 !important;
+}
+
+.lmd-login-head p {
+    color: var(--lmd-ink-2) !important;
+    font-size: 0.9rem !important;
+    margin: 0 !important;
+    line-height: 1.5 !important;
+}
+
+.lmd-login-head .lmd-eyebrow {
+    color: var(--lmd-ink-3);
+}

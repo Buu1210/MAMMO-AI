@@ -1,0 +1,92 @@
+{
+  "best_model_1024.pth": {
+    "thresholds": {
+      "Normal": 0.17267164587974548,
+      "Benigno": 0.42273569107055664,
+      "Maligno": 0.26
+    },
+    "val_sens_maligno": 0.8545454545454545,
+    "val_spec_maligno": 0.6599326599326599,
+    "test_auc_maligno": 0.8342878961435664,
+    "test_sens_maligno": 0.8935185185185185,
+    "test_spec_maligno": 0.5532646048109966,
+    "test_accuracy": 0.6686390532544378,
+    "test_confusion_matrix": [
+      [
+        30,
+        0,
+        1
+      ],
+      [
+        15,
+        116,
+        129
+      ],
+      [
+        4,
+        19,
+        193
+      ]
+    ]
+  },
+  "best_model_1024_scratch.pth": {
+    "thresholds": {
+      "Normal": 0.3782038986682892,
+      "Benigno": 0.45784792304039,
+      "Maligno": 0.35
+    },
+    "val_sens_maligno": 0.8590909090909091,
+    "val_spec_maligno": 0.7070707070707071,
+    "test_auc_maligno": 0.8481767850324553,
+    "test_sens_maligno": 0.8425925925925926,
+    "test_spec_maligno": 0.6529209621993127,
+    "test_accuracy": 0.7021696252465484,
+    "test_confusion_matrix": [
+      [
+        31,
+        0,
+        0
+      ],
+      [
+        16,
+        143,
+        101
+      ],
+      [
+        3,
+        31,
+        182
+      ]
+    ]
+  },
+  "ensemble": {
+    "thresholds": {
+      "Normal": 0.28433072566986084,
+      "Benigno": 0.48999857902526855,
+      "Maligno": 0.36
+    },
+    "val_sens_maligno": 0.8681818181818182,
+    "val_spec_maligno": 0.7239057239057239,
+    "test_auc_maligno": 0.8601724576810488,
+    "test_sens_maligno": 0.8981481481481481,
+    "test_spec_maligno": 0.6254295532646048,
+    "test_accuracy": 0.7100591715976331,
+    "test_confusion_matrix": [
+      [
+        31,
+        0,
+        0
+      ],
+      [
+        16,
+        135,
+        109
+      ],
+      [
+        3,
+        19,
+        194
+      ]
+    ]
+  }
+}

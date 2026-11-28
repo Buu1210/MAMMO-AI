@@ -1,0 +1,10 @@
+flowchart LR
+    I["Inicio"] --> L{"Iniciar sesión<br/>usuario + contraseña<br/>(+ código de 2 pasos)"}
+    L -- "5 intentos fallidos" --> B["Cuenta bloqueada 15 min<br/>(queda en auditoría)"]
+    L -- "acceso correcto" --> R{"Rol de la cuenta"}
+    R --> P["<b>Paciente</b><br/>Portal del paciente"]
+    R --> M["<b>Médico</b><br/>Estación médica · Revisión y publicación<br/>Comparación bilateral · Actividad y métricas · Tutor de IA"]
+    R --> O["<b>Operador</b><br/>Estación médica · Comparación bilateral<br/>Actividad y métricas · Tutor de IA"]
+    R --> AU["<b>Auditor</b><br/>Actividad y métricas · Tutor de IA"]
+    R --> AD["<b>Administrador</b><br/>Administración y auditoría · Estación médica<br/>Comparación bilateral · Actividad y métricas · Tutor de IA"]
+    I -.-> E["Aprender y resolver dudas<br/>(portal del paciente, sin cuenta)"]

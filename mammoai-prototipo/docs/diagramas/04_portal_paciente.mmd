@@ -1,0 +1,9 @@
+flowchart TD
+    A["Portal del paciente"] --> B["Aprender y resolver dudas<br/>densidad A–D · preguntas frecuentes"]
+    A --> C{"Mi estudio<br/>(entrar con tu cuenta)"}
+    C --> D["Enviar un estudio<br/>subir imagen · elegir profesional<br/>aceptar almacenamiento"]
+    D --> E["Estudio #N recibido"]
+    C --> F["Mis estudios"]
+    F --> G{"¿Publicado por tu profesional?"}
+    G -- No --> H["Pendiente de revisión<br/>comprobante de recepción PDF"]
+    G -- Sí --> I["Resumen revisado + tu siguiente paso<br/>resumen de una página PDF"]

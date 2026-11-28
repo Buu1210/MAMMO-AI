@@ -1,0 +1,111 @@
+{
+  "model": "best_model_1024_scratch.pth",
+  "decision_rule": "argmax_p_over_threshold",
+  "tta": true,
+  "splits": {
+    "val": {
+      "CBIS": {
+        "n": 468,
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            166,
+            89
+          ],
+          [
+            0,
+            24,
+            189
+          ]
+        ]
+      },
+      "MIAS": {
+        "n": 49,
+        "confusion_matrix": [
+          [
+            29,
+            1,
+            1
+          ],
+          [
+            11,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            2
+          ]
+        ]
+      },
+      "MIAS_anormales_predichos_Normal": {
+        "n_anormales": 18,
+        "predichos_normal": 16,
+        "tasa": 0.8888888888888888
+      },
+      "MIAS_auc_normal_vs_anormal": 0.5913978494623655,
+      "CBIS_predichos_normal": {
+        "n": 468,
+        "predichos_normal": 0
+      }
+    },
+    "test": {
+      "CBIS": {
+        "n": 454,
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            139,
+            105
+          ],
+          [
+            0,
+            28,
+            182
+          ]
+        ]
+      },
+      "MIAS": {
+        "n": 53,
+        "confusion_matrix": [
+          [
+            31,
+            0,
+            0
+          ],
+          [
+            16,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            3
+          ]
+        ]
+      },
+      "MIAS_anormales_predichos_Normal": {
+        "n_anormales": 22,
+        "predichos_normal": 19,
+        "tasa": 0.8636363636363636
+      },
+      "MIAS_auc_normal_vs_anormal": 0.6187683284457478,
+      "CBIS_predichos_normal": {
+        "n": 454,
+        "predichos_normal": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,180 @@
+# ============================================
+# MammoAI - Entrenamiento completo 1024x1024 en RTX 3060 (12 GB)
+# ============================================
+#
+# Entrena el modelo DESDE CERO (pesos ImageNet, sin retomar el 512):
+#
+#   python main.py train \
+#       --config config/config.train_1024_scratch.yaml
+#
+# Objetivo: comparar contra el fine-tuning 512->1024 y elegir el modelo
+# de mayor sensibilidad maligno. Aquí se afina TODO el backbone en la
+# fase 2 (full fine-tuning), máximo potencial a costa de más tiempo.
+
+# --- Rutas ---
+paths:
+  data_raw: "data/raw"
+  data_processed: "data/processed"
+  data_splits: "data/splits"
+  models: "models"
+  outputs: "outputs"
+  heatmaps: "outputs/heatmaps"
+  reports: "outputs/reports"
+  logs: "logs"
+  dicom_incoming: "data/dicom_incoming"
+
+# --- Modelo ---
+model:
+  architecture: "efficientnet_b3"
+  num_classes: 3
+  pretrained: true
+  input_size: 1024
+  dropout_rate: 0.3
+
+  density_head:
+    enabled: true
+    num_classes: 4
+
+# --- Entrenamiento (2 fases) ---
+training:
+  phase1:
+    name: "Cabezas 1024"
+    epochs: 10
+    learning_rate: 1.0e-3
+    freeze_backbone: true
+
+  phase2:
+    name: "Fine-tuning total 1024"
+    epochs: 30
+    learning_rate: 5.0e-5
+    freeze_backbone: false
+    # unfreeze_layers omitido => descongela TODO el backbone
+
+  batch_size: 8
+  gradient_accumulation_steps: 1
+  num_workers: 2
+  mixed_precision: "fp16"
+  optimizer: "adamw"
+  weight_decay: 1.0e-4
+  scheduler: "cosine_annealing"
+  warmup_epochs: 3
+  early_stopping_patience: 7
+  monitor_metric: "auc_maligno"
+  grad_clip_norm: 1.0
+  seed: 42
+
+  loss:
+    focal_gamma: 2.0
+    label_smoothing: 0.05
+  loss_weights:
+    classification: 1.0
+    density: 0.5
+  class_weight_override: [1.0, 1.0, 1.5]
+
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+
+# --- Preprocesamiento ---
+preprocessing:
+  resize: [1024, 1024]
+  apply_clahe: true
+  clahe_clip_limit: 2.0
+  clahe_tile_grid: [8, 8]
+  normalize_mean: [0.485, 0.456, 0.406]
+  normalize_std: [0.229, 0.224, 0.225]
+
+# --- Data Augmentation ---
+augmentation:
+  enabled: true
+  rotation_limit: 15
+  horizontal_flip: true
+  vertical_flip: false
+  brightness_limit: 0.1
+  contrast_limit: 0.1
+  zoom_range: [0.9, 1.1]
+  elastic_transform: false
+
+# --- Evaluación ---
+evaluation:
+  tta: true
+
+# --- Grad-CAM ---
+gradcam:
+  target_layer: "features"
+  colormap: "jet"
+  alpha: 0.4
+  method: "gradcam"
+
+# --- BI-RADS Mapping ---
+birads:
+  thresholds:
+    birads_1:
+      class: "normal"
+      min_confidence: 0.90
+    birads_2:
+      class: "benigno"
+      min_confidence: 0.80
+    birads_3:
+      class: "benigno"
+      min_confidence: 0.50
+    birads_4:
+      class: "maligno"
+      min_confidence: 0.50
+    birads_5:
+      class: "maligno"
+      min_confidence: 0.75
+    birads_0:
+      min_confidence: 0.0
+
+# --- Evaluación de Riesgo ---
+risk_assessment:
+  enabled: true
+  factors:
+    - "classification"
+    - "density"
+    - "bilateral_asymmetry"
+    - "calcification_pattern"
+  risk_levels:
+    low: [0, 0.3]
+    moderate: [0.3, 0.6]
+    high: [0.6, 0.8]
+    very_high: [0.8, 1.0]
+
+# --- Web App ---
+webapp:
+  host: "0.0.0.0"
+  port: 8501
+  theme: "dark"
+  max_upload_size_mb: 100
+  allowed_extensions: [".dcm", ".dicom", ".png", ".jpg", ".jpeg", ".tiff"]
+
+# --- API ---
+api:
+  host: "0.0.0.0"
+  port: 8000
+  cors_origins: ["*"]
+  rate_limit: 100
+
+# --- Base de Datos ---
+database:
+  url: "sqlite:///data/mammoai.db"
+  echo: false
+
+# --- Autenticación ---
+auth:
+  secret_key: "mammoai-dev-cambiar-en-produccion"
+  algorithm: "HS256"
+  token_expire_minutes: 480
+  mfa_issuer: "MammoAI"
+  default_role: "medico"
+  admin_username: "admin"
+
+# --- Servidor DICOM ---
+dicom_server:
+  ae_title: "MAMMOAI"
+  host: "0.0.0.0"
+  port: 4242
+  auto_deidentify: true
+  auto_analyze: false
+  export_sr: true

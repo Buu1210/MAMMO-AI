@@ -1,0 +1,54 @@
+{
+  "accuracy": 0.6232741617357002,
+  "f1_macro": 0.6505540178457596,
+  "f1_weighted": 0.6100630008228,
+  "auc_macro": 0.8087297548173736,
+  "auc_maligno": 0.7365088456153748,
+  "sensitivity_maligno": 0.7916666666300154,
+  "specificity_maligno": 0.553264604791984,
+  "per_class": {
+    "Normal": {
+      "sensitivity": 0.9999999996774194,
+      "specificity": 0.9537815125850045,
+      "precision": 0.5849056603773585,
+      "f1_score": 0.7380952380952381,
+      "support": 31
+    },
+    "Benigno": {
+      "sensitivity": 0.43846153844467456,
+      "specificity": 0.8421052631238014,
+      "precision": 0.7450980392156863,
+      "f1_score": 0.5520581113801453,
+      "support": 260
+    },
+    "Maligno": {
+      "sensitivity": 0.7916666666300154,
+      "specificity": 0.553264604791984,
+      "precision": 0.5681063122923588,
+      "f1_score": 0.6615087040618955,
+      "support": 216
+    }
+  },
+  "confusion_matrix": [
+    [
+      31,
+      0,
+      0
+    ],
+    [
+      16,
+      114,
+      130
+    ],
+    [
+      6,
+      39,
+      171
+    ]
+  ],
+  "density_accuracy": 0.29545454545454547,
+  "n_samples": 507,
+  "model_path": "best_model_512.pth",
+  "csv_path": "data/splits/test.csv",
+  "tta": true
+}

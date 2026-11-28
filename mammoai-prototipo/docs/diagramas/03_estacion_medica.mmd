@@ -1,0 +1,12 @@
+flowchart TD
+    A["Estación médica"] --> B{"Bandeja"}
+    B -- "Estudios asignados" --> C["Abrir en el visor"]
+    B -- "Cargar nueva imagen" --> N["Subir mamografía<br/>vincular paciente · profesional<br/>marcar autorización"] --> C
+    C --> V["Visor<br/>preset · nivel/ancho · invertir"]
+    C --> X{"¿Ya analizado?"}
+    X -- No --> Y["Lateralidad + edad<br/>→ Analizar imagen"] --> Z
+    X -- Sí --> Z["IA oculta por defecto"]
+    Z --> R["Revelar resultados de IA<br/>clase · probabilidades · BI-RADS heurístico<br/>alerta Maligno · límites conocidos"]
+    R --> G["Mostrar Grad-CAM<br/>+ opacidad"]
+    R --> P["Preparar reporte médico<br/>→ Descargar pre-reporte PDF"]
+    R --> F["Revisar y publicar resumen<br/>(solo médico)"]

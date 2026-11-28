@@ -1,0 +1,12 @@
+flowchart TD
+    A["PC local<br/>build_kaggle_package.py"] --> B["Kaggle: datasets privados<br/>código v2 + imágenes CBIS/Mini-MIAS"]
+    B --> C["Notebook + competición RSNA<br/>GPU T4 · Internet On"]
+    C --> D["Preparar RSNA<br/>normal · benigno · maligno<br/>mismo preprocesamiento de la app"]
+    D --> E["Splits v2<br/>originales intactos + RSNA por paciente"]
+    E --> F["Entrenar (≤ 11 h por sesión)"]
+    F --> G{"¿Terminó?"}
+    G -- "Pausado" --> H["Agregar Output como input<br/>y relanzar: continúa en la época exacta"] --> F
+    G -- "Completo" --> I["SWA + evaluación<br/>umbrales solo con validación"]
+    I --> J{"¿Cumple todo?<br/>sens ≥ 85 % · spec > 63.92 %<br/>AUC dentro de Mini-MIAS ≥ 0.75"}
+    J -- No --> K["Se queda el modelo de la 3060"]
+    J -- Sí --> L["Descargar entrega_v2.zip<br/>manifiesto local → registrar → activar en Administración"]

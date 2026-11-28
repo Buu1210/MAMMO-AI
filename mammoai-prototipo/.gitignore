@@ -1,0 +1,82 @@
+# .gitignore para MammoAI
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# === Entornos virtuales ===
+venv/
+env/
+.env
+.venv/
+
+# === IDE ===
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# === Datos (no subir datasets grandes) ===
+data/raw/
+data/processed/
+*.dcm
+*.dicom
+
+# === Modelos entrenados (muy grandes) ===
+models/*.pth
+models/*.pt
+models/*.onnx
+models/*.h5
+
+# === Outputs ===
+outputs/heatmaps/
+outputs/reports/
+logs/
+
+# === Database ===
+*.db
+*.sqlite3
+
+# === OS ===
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# === Jupyter ===
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# === TensorBoard ===
+runs/
+
+# === Secrets ===
+.env
+.env.local
+kaggle.json
+
+# === Credenciales locales de desarrollo ===
+config/*.local.txt
+config/*.local.json
+
+# === Paquetes para Kaggle (se regeneran con scripts/build_kaggle_package.py) ===
+kaggle_upload/
+
+# === PostgreSQL portable (binarios y datos locales) ===
+tools/
+data/pgdata/
+config/*.local.md
+backups/
+outputs/clinical/
+outputs/tests/*.sqlite
+.claude/
+outputs/feedback/
+outputs/*.log
+*.local.md

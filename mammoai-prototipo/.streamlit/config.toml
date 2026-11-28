@@ -1,0 +1,22 @@
+[theme]
+base = "light"
+primaryColor = "#0E7C86"
+backgroundColor = "#F7F4EC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1C2430"
+
+[client]
+toolbarMode = "viewer"
+# PARCHE-10 · Trazas de error visibles: no se muestran detalles internos al usuario.
+showErrorDetails = "none"
+
+[server]
+# Solo este equipo. Para publicarla, cambiar en el despliegue.
+address = "localhost"
+# PARCHE-10 · Endurecimiento de Streamlit: XSRF y CORS activos (explícitos) y carga máxima de 100 MB.
+enableXsrfProtection = true
+enableCORS = true
+maxUploadSize = 100
+
+[browser]
+gatherUsageStats = false
