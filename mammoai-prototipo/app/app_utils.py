@@ -739,15 +739,14 @@ def _setup_header(step: str, title: str, text: str) -> None:
 
 def setup_superadmin_form() -> None:
     """Paso 1 de la configuración inicial: cuenta superadministradora (con código de instalación)."""
-    from src.setup_inicial import create_superadmin, ensure_setup_code
-    path = ensure_setup_code()
+    from src.setup_inicial import create_superadmin, ensure_setup_code, setup_code_hint
+    ensure_setup_code()
     _setup_header("PASO 1 DE 2", "Crea la cuenta superadministradora",
                   "Esta instalación todavía no tiene cuentas. La superadministradora controla todo el sistema y es la "
                   "única que puede crear administradores.")
     _, col, _ = st.columns([1, 2, 1])
     with col:
-        st.info(f"Para confirmar que tienes acceso a este equipo, copia el código de instalación del archivo "
-                f"`config/{path.name}` (se borra al terminar este paso).", icon=":material/key:")
+        st.info(setup_code_hint(), icon=":material/key:")
         with st.form("setup_superadmin"):
             code = st.text_input("Código de instalación", max_chars=20)
             username = st.text_input("Usuario", max_chars=50, placeholder="p. ej. superadmin")
@@ -850,7 +849,49 @@ def _start_model_warmup() -> bool:
     return True
 
 
+def site_gate() -> None:
+    """Contraseña general del sitio (solo si MAMMOAI_SITE_PASSWORD está definida, p. ej. en la nube).
+
+    Antes de mostrar cualquier página pide una contraseña compartida con el equipo y el docente.
+    Es una capa extra: después cada persona sigue entrando con su propia cuenta y rol.
+    """
+    import hmac
+    import os
+    expected = os.environ.get("MAMMOAI_SITE_PASSWORD", "")
+    if not expected or st.session_state.get("site_ok"):
+        return
+    st.markdown(
+        """
+        <div class="lmd-login-head">
+          <div class="lmd-login-icon"><span class="material-symbols-rounded notranslate" translate="no">lock</span></div>
+          <div class="lmd-eyebrow">MAMMOAI · ACCESO RESTRINGIDO</div>
+          <h2>Sitio privado del proyecto</h2>
+          <p>Este prototipo académico solo está disponible para el equipo y el docente. Escribe la contraseña del sitio.</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    _, col, _ = st.columns([1, 2, 1])
+    with col:
+        with st.form("site_gate"):
+            value = st.text_input("Contraseña del sitio", type="password", max_chars=128)
+            submitted = st.form_submit_button("Entrar", type="primary", width="stretch")
+        st.caption("No subas datos reales de pacientes: solo imágenes de prueba (Ley 1581 de 2012).")
+    if submitted:
+        attempts = [t for t in st.session_state.get("site_attempts", []) if time.time() - t < 300]
+        if len(attempts) >= 5:
+            st.error("Demasiados intentos. Espera cinco minutos.")
+            st.stop()
+        st.session_state["site_attempts"] = attempts + [time.time()]
+        if hmac.compare_digest(value.encode("utf-8"), expected.encode("utf-8")):
+            st.session_state["site_ok"] = True
+            st.rerun()
+        st.error("Contraseña incorrecta.")
+    st.stop()
+
+
 def navigation() -> None:
+    site_gate()
     _start_model_warmup()
     with st.sidebar:
         st.markdown("### MammoAI\nCuidado con claridad")

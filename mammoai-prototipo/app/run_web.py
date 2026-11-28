@@ -11,10 +11,16 @@ Uso (reemplaza a ``streamlit run app/streamlit_app.py``):
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
 APP = Path(__file__).resolve().parent
+
+# Orígenes que pueden mostrar la app dentro de su página (p. ej. "https://huggingface.co" en un Space).
+# Sin la variable, solo el mismo sitio (anti-clickjacking completo).
+_EXTRA_ANCESTORS = " ".join(o for o in os.environ.get("MAMMOAI_FRAME_ANCESTORS", "").split()
+                            if o.startswith("https://") and "*" not in o)
 
 CSP = "; ".join([
     "default-src 'self'",
@@ -29,17 +35,18 @@ CSP = "; ".join([
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
-    "frame-ancestors 'self'",
+    f"frame-ancestors 'self' {_EXTRA_ANCESTORS}".strip(),
 ])
 
 SECURITY_HEADERS = {
     "Content-Security-Policy": CSP,
-    "X-Frame-Options": "SAMEORIGIN",
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "no-referrer",
     "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
     "Cross-Origin-Opener-Policy": "same-origin",
 }
+if not _EXTRA_ANCESTORS:  # X-Frame-Options no admite listas: solo se usa sin orígenes extra
+    SECURITY_HEADERS["X-Frame-Options"] = "SAMEORIGIN"
 
 class SecurityHeadersMiddleware:
     """Middleware ASGI: agrega las cabeceras a todas las respuestas HTTP."""

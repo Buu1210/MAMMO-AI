@@ -40,4 +40,4 @@ EXPOSE 8501 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
     CMD python -c "import urllib.request,sys; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=4)" || exit 1
 
-CMD ["python", "app/run_web.py", "--server.address", "0.0.0.0", "--server.port", "8501", "--server.headless", "true"]
+CMD ["python", "scripts/arranque_nube.py", "--server.address", "0.0.0.0", "--server.port", "8501", "--server.headless", "true"]

@@ -81,3 +81,14 @@ def test_solo_el_superadmin_crea_el_primer_admin(vacia):
         identidad = medico.to_dict()
     with pytest.raises(PermissionError):
         setup_inicial.create_first_admin(identidad, "admin.x", "X", "Admin#Seguro2026")
+
+
+def test_codigo_de_instalacion_por_secreto(vacia, monkeypatch):
+    monkeypatch.setenv("MAMMOAI_SETUP_CODE", "secreto-de-prueba-2026")
+    assert "MAMMOAI_SETUP_CODE" in setup_inicial.setup_code_hint()
+    setup_inicial.ensure_setup_code()
+    assert not setup_inicial.CODE_FILE.exists()          # con secreto no se escribe archivo
+    with pytest.raises(PermissionError):
+        setup_inicial.create_superadmin("otro-codigo-cualquiera", "superadmin", "Super", CLAVE)
+    user = setup_inicial.create_superadmin("SECRETO-DE-PRUEBA-2026", "superadmin", "Super", CLAVE)
+    assert user["role"] == "superadmin"

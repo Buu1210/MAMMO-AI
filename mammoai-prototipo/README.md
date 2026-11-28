@@ -377,6 +377,13 @@ certificado raíz en `docker/certs/` (ver `docker/certs/LEEME.txt`). Si Docker D
 construir, limita su memoria con `%USERPROFILE%\.wslconfig` (`[wsl2]`, `memory=4GB`, `swap=8GB`) y ejecuta
 `wsl --shutdown`.
 
+### 9.6 En la nube (Hugging Face Spaces + Neon)
+
+Sitio privado (contraseña general + cuentas con rol) con la app en un Space de Docker y la base en Neon. Al
+arrancar descarga el modelo del Release, crea el esquema oficial, registra el catálogo y trae las imágenes del
+tutor desde un dataset privado (`scripts/arranque_nube.py`). Guía paso a paso:
+[`docs/DESPLIEGUE_NUBE.md`](docs/DESPLIEGUE_NUBE.md).
+
 ## 10. Datos de prueba
 
 `scripts/seed_demo.py` crea, usando el flujo real de la aplicación y el modelo de verdad: 1 superadministrador,

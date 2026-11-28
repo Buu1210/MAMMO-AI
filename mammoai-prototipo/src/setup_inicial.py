@@ -42,8 +42,24 @@ def needs_first_admin() -> bool:
         return db.query(User).filter(User.role == "admin", User.is_active.is_(True)).first() is None
 
 
+def _env_code() -> str:
+    """Código fijado por el entorno (en la nube no hay consola para leer archivos: va como secreto)."""
+    import os
+    return os.environ.get("MAMMOAI_SETUP_CODE", "").strip().upper()
+
+
+def setup_code_hint() -> str:
+    """Dónde encontrar el código de instalación, para mostrarlo en el asistente."""
+    if _env_code():
+        return "Usa el código de instalación definido en los secretos del servidor (MAMMOAI_SETUP_CODE)."
+    return (f"Para confirmar que tienes acceso a este equipo, copia el código de instalación del archivo "
+            f"`config/{CODE_FILE.name}` (se borra al terminar este paso).")
+
+
 def ensure_setup_code() -> Path:
     """Genera (una sola vez) el código de instalación y devuelve la ruta del archivo."""
+    if _env_code():
+        return CODE_FILE
     if not CODE_FILE.exists():
         code = "-".join(secrets.token_hex(3).upper() for _ in range(3))
         CODE_FILE.parent.mkdir(parents=True, exist_ok=True)
@@ -71,7 +87,8 @@ def create_superadmin(code: str, username: str, full_name: str, password: str) -
     """Paso 1. Crea el superadministrador si el código es correcto y aún no existe ninguno."""
     if not needs_superadmin():
         raise PermissionError("La configuración inicial ya se completó.")
-    if not CODE_FILE.exists() or not hmac.compare_digest((code or "").strip().upper(), _read_code()):
+    expected = _env_code() or (_read_code() if CODE_FILE.exists() else "")
+    if len(expected) < 12 or not hmac.compare_digest((code or "").strip().upper(), expected):
         raise PermissionError("El código de instalación no es correcto.")
     username = (username or "").strip()
     _validate_account(username, password)
