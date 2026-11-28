@@ -277,7 +277,19 @@ ni las imágenes, por tamaño y por las licencias de los conjuntos de datos.
 Sin las imágenes la app funciona para analizar estudios nuevos, pero el tutor y los datos de demostración
 necesitan `data/processed` y `data/raw`. El zip se arma con `python scripts/empaquetar_imagenes.py`.
 
-### 9.2 Requisitos y pasos
+### 9.2 Verificar la instalación
+
+Un solo comando revisa Python, dependencias, modelo (con su huella SHA-256), imágenes, base de datos y
+configuración inicial, y dice qué falta y cómo arreglarlo:
+
+```powershell
+.\.venv\Scripts\python scripts\verificar_instalacion.py --descargar-modelo --extraer-imagenes --pruebas
+```
+
+`--descargar-modelo` baja el modelo del Release si falta; `--extraer-imagenes` busca `mammoai_imagenes.zip`
+en cualquier carpeta del proyecto y lo descomprime donde corresponde; `--pruebas` corre las 107 pruebas.
+
+### 9.3 Requisitos y pasos
 
 **Requisitos:** Windows 10/11 de 64 bits, **Python 3.12** y el **Visual C++ Redistributable 2015-2022** (lo
 necesita PostgreSQL). Una GPU NVIDIA es opcional: sin ella todo funciona en CPU.
