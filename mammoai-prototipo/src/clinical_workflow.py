@@ -75,7 +75,10 @@ def ensure_schema() -> None:
                 "FOR EACH ROW EXECUTE FUNCTION audit_logs_append_only()"))
     from src.repository import init_repo_schema, ensure_modelo_registrado
     init_repo_schema()
-    ensure_modelo_registrado()
+    if engine.dialect.name != "postgresql":
+        ensure_modelo_registrado()
+    # En PostgreSQL el rol de la app no puede escribir el catálogo de modelos (diseño oficial,
+    # mínimo privilegio): lo registra el dueño con `scripts/pg_portable.py setup` o `... catalogo`.
 
 
 def require_user(db: Session, identity: dict[str, Any], roles: tuple[str, ...] | None = None) -> User:

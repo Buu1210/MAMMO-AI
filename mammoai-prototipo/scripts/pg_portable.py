@@ -10,6 +10,7 @@ Comandos:
   python scripts/pg_portable.py setup    # descarga/extrae, initdb, crea BD, aplica database/mammo_ai_bd.sql
   python scripts/pg_portable.py start | stop | status
   python scripts/pg_portable.py psql     # consola SQL como dueño de la BD
+  python scripts/pg_portable.py catalogo # registra modelos y escenarios del tutor (lo hace setup; sirve para reparar)
   python scripts/pg_portable.py backup   # copia completa en backups/mammo_ai_<fecha>.dump (pg_dump -Fc)
   python scripts/pg_portable.py reset    # BORRA data/pgdata y vuelve a hacer setup (pide confirmación)
 
@@ -138,6 +139,20 @@ def write_env(app_password: str) -> None:
     ENV_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def catalogo(database: str | None = None) -> None:
+    """Registra (como dueño) el catálogo que la app no puede escribir: modelos y escenarios del tutor."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    sys.path.insert(0, str(ROOT))
+    from seed_demo import owner_engine, seed_catalog
+    engine = owner_engine(database)
+    seed_catalog(engine)
+    import sqlalchemy as sa
+    with engine.connect() as c:
+        modelos = c.execute(sa.text("SELECT version, activo FROM mammo_ai.modelo ORDER BY id_modelo")).all()
+        escenarios = c.execute(sa.text("SELECT count(*) FROM mammo_ai.escenario WHERE activo")).scalar()
+    print(f"Catálogo listo: modelos {[(v, 'activo' if a else 'inactivo') for v, a in modelos]} · {escenarios} escenarios activos del tutor")
+
+
 def setup() -> None:
     ensure_binaries()
     if DATA.exists() and any(DATA.iterdir()):
@@ -168,12 +183,13 @@ def setup() -> None:
     psql(f"ALTER DATABASE {DB} OWNER TO {APP_ROLE}")
     psql(f"ALTER ROLE {APP_ROLE} SET search_path = public, mammo_ai")
     write_env(app_password)
+    catalogo()
     print("Listo. URL guardada en .env y credenciales en config/postgres.local.txt")
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["setup", "start", "stop", "status", "psql", "backup", "reset"])
+    ap.add_argument("command", choices=["setup", "start", "stop", "status", "psql", "backup", "catalogo", "reset"])
     args = ap.parse_args()
     if args.command == "setup":
         setup()
@@ -181,6 +197,8 @@ def main() -> None:
         start()
     elif args.command == "stop":
         stop()
+    elif args.command == "catalogo":
+        catalogo()
     elif args.command == "status":
         print(f"PostgreSQL {'en marcha' if is_running() else 'detenido'} · 127.0.0.1:{PORT} · datos en {DATA}")
     elif args.command == "backup":

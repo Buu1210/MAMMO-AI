@@ -158,6 +158,12 @@ def check_database() -> None:
             version = c.execute(sa.text("select version()")).scalar().split(",")[0]
             tablas = c.execute(sa.text("select count(*) from information_schema.tables where table_schema='mammo_ai'")).scalar()
         report(tablas >= 12, "Conexión a PostgreSQL y esquema oficial", f"{version} · {tablas} tablas/vistas en mammo_ai")
+        with engine.connect() as c:
+            activos = c.execute(sa.text("select count(*) from mammo_ai.modelo where activo")).scalar()
+            escenarios = c.execute(sa.text("select count(*) from mammo_ai.escenario where activo")).scalar()
+        report(activos >= 1 and escenarios > 0, "Catálogo (modelo activo y escenarios del tutor)",
+               f"{activos} modelo(s) activo(s) · {escenarios} escenarios" if activos and escenarios
+               else r"vacío → .venv\Scripts\python scripts\pg_portable.py catalogo")
     except Exception as exc:
         report(False, "Conexión a PostgreSQL",
                f"{type(exc).__name__} → inicia la base: .venv\\Scripts\\python scripts\\pg_portable.py start")

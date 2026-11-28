@@ -81,11 +81,11 @@ def slug(name: str) -> str:
     return ".".join(p.lower() for p in base.replace("Dra. ", "").replace("Dr. ", "").split())
 
 
-def owner_engine() -> sa.Engine:
+def owner_engine(database: str | None = None) -> sa.Engine:
     """Conexión como dueño del clúster (postgres) para tablas que la app no puede escribir."""
     secrets_file = ROOT / "config" / "postgres.local.txt"
     s = dict(l.split("=", 1) for l in secrets_file.read_text(encoding="utf-8").splitlines() if "=" in l and not l.startswith("#"))
-    url = f"postgresql+psycopg://postgres:{s['POSTGRES_PASSWORD']}@{s['HOST']}:{s['PORT']}/{s['DATABASE']}"
+    url = f"postgresql+psycopg://postgres:{s['POSTGRES_PASSWORD']}@{s['HOST']}:{s['PORT']}/{database or s['DATABASE']}"
     return sa.create_engine(url, connect_args={"options": "-c search_path=mammo_ai,public"})
 
 

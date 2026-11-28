@@ -289,7 +289,20 @@ configuración inicial, y dice qué falta y cómo arreglarlo:
 `--descargar-modelo` baja el modelo del Release si falta; `--extraer-imagenes` busca `mammoai_imagenes.zip`
 en cualquier carpeta del proyecto y lo descomprime donde corresponde; `--pruebas` corre las 107 pruebas.
 
-### 9.3 Requisitos y pasos
+### 9.3 Si la página de Inicio muestra "This app has encountered an error"
+
+Le pasa a una base creada antes de la corrección del 28/11/2026: el catálogo de modelos y escenarios del
+tutor quedó vacío (lo registra el dueño de la base, no la app). Se arregla sin perder nada:
+
+```powershell
+git pull
+.\.venv\Scripts\python scripts\pg_portable.py catalogo
+```
+
+Luego reinicia la web. Las credenciales de PostgreSQL de **cada equipo** están en su propio
+`config/postgres.local.txt`; para probarlas: `.\.venv\Scripts\python scripts\pg_portable.py psql`.
+
+### 9.4 Requisitos y pasos
 
 **Requisitos:** Windows 10/11 de 64 bits, **Python 3.12** y el **Visual C++ Redistributable 2015-2022** (lo
 necesita PostgreSQL). Una GPU NVIDIA es opcional: sin ella todo funciona en CPU.
