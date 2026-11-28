@@ -40,7 +40,7 @@ cards = [
 ]
 for column, (icon, eyebrow, title, body, page, action) in zip(st.columns(3, gap="large"), cards):
     with column, st.container(border=True):
-        st.markdown(f'<div class="clinical-card"><span class="material-symbols-rounded">{icon}</span><div class="clinical-eyebrow">{eyebrow}</div><h3>{title}</h3><p>{body}</p></div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="clinical-card"><span class="material-symbols-rounded notranslate" translate="no">{icon}</span><div class="clinical-eyebrow">{eyebrow}</div><h3>{title}</h3><p>{body}</p></div>', unsafe_allow_html=True)
         st.page_link(page, label=action, icon=":material/arrow_forward:", width="stretch")
 
 st.markdown('''<div class="clinical-steps">

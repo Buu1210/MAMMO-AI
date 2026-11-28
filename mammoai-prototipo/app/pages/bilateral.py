@@ -94,7 +94,7 @@ if left_file is None or right_file is None:
     st.markdown(
         """
         <div class="lmd-empty-state">
-          <span class="material-symbols-rounded">compare_arrows</span>
+          <span class="material-symbols-rounded notranslate" translate="no">compare_arrows</span>
           <p>Sube ambas imágenes para realizar la comparación.<br>
           Usa la misma vista en las dos (CC o MLO) para una comparación válida.</p>
         </div>

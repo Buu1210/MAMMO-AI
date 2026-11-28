@@ -80,3 +80,11 @@ def test_parche13_auditoria_sanea_texto():
     assert _safe_audit_text("analysis:41") == "analysis:41"
     assert len(_safe_audit_text("a" * 500)) == 100
     assert _safe_audit_text(None) is None
+
+
+def test_pagina_en_espanol_y_no_traducible():
+    import importlib
+    run_web = importlib.import_module("run_web")
+    html = run_web.mark_spanish(b'<!doctype html><html lang="en">\n<head><meta charset="UTF-8" /></head></html>')
+    assert b'<html lang="es" translate="no"' in html
+    assert b'<meta name="google" content="notranslate" />' in html

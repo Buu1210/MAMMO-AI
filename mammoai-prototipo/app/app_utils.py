@@ -118,7 +118,7 @@ def render_demo_banner() -> None:
     """Muestra el banner de modo demo."""
     st.markdown(
         '<div class="demo-banner">'
-        '<span class="material-symbols-rounded">settings</span>'
+        '<span class="material-symbols-rounded notranslate" translate="no">settings</span>'
         "MODO DEMO — No se encontró models/best_model_1024_scratch.pth. "
         "Los resultados mostrados son simulados.</div>",
         unsafe_allow_html=True,
@@ -136,7 +136,7 @@ def page_header_html(title: str, icon_ligature: str, subtitle: str) -> None:
     st.markdown(
         f"""
         <div class="app-header">
-            <h1><span class="header-icon">{icon_ligature}</span>{title}</h1>
+            <h1><span class="header-icon notranslate" translate="no">{icon_ligature}</span>{title}</h1>
             <p>{subtitle}</p>
         </div>
         """,
@@ -630,7 +630,7 @@ def login_form(required_roles=("admin",), key_prefix="login") -> Optional[Dict[s
     st.markdown(
         f"""
         <div class="lmd-login-head">
-          <div class="lmd-login-icon"><span class="material-symbols-rounded">{head[0]}</span></div>
+          <div class="lmd-login-icon"><span class="material-symbols-rounded notranslate" translate="no">{head[0]}</span></div>
           <div class="lmd-eyebrow">{head[1]}</div>
           <h2>{head[2]}</h2>
           <p>{head[3]}</p>
@@ -727,7 +727,7 @@ def _setup_header(step: str, title: str, text: str) -> None:
     st.markdown(
         f"""
         <div class="lmd-login-head">
-          <div class="lmd-login-icon"><span class="material-symbols-rounded">shield_person</span></div>
+          <div class="lmd-login-icon"><span class="material-symbols-rounded notranslate" translate="no">shield_person</span></div>
           <div class="lmd-eyebrow">CONFIGURACIÓN INICIAL · {step}</div>
           <h2>{title}</h2>
           <p>{text}</p>
@@ -874,7 +874,7 @@ def navigation() -> None:
 
 
 def empty_state(title: str, text: str, icon: str = "folder_open") -> None:
-    st.markdown(f'<div class="clinical-empty"><span class="material-symbols-rounded">{escape(icon)}</span><h3>{escape(title)}</h3><p>{escape(text)}</p></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="clinical-empty"><span class="material-symbols-rounded notranslate" translate="no">{escape(icon)}</span><h3>{escape(title)}</h3><p>{escape(text)}</p></div>', unsafe_allow_html=True)
 
 
 def private_image(image: np.ndarray, caption: str = "", width: Any = "stretch") -> None:
