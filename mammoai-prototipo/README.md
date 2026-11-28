@@ -263,6 +263,22 @@ DICOM y rutas de archivos confinadas al almacenamiento protegido.
 
 ## 9. Instalación y ejecución
 
+### 9.1 Qué descargar además del código
+
+El repositorio tiene el código, la documentación y las listas de datos (`data/splits/`), pero **no** el modelo
+ni las imágenes, por tamaño y por las licencias de los conjuntos de datos.
+
+| Qué | Dónde | Dónde ponerlo |
+|---|---|---|
+| Modelo (148 MB) y su manifiesto | [Release `modelo-v1`](https://github.com/Buu1210/MAMMO-AI/releases/tag/modelo-v1) | `mammoai-prototipo/models/` |
+| Imágenes (3,9 GB: 3.425 PNG procesados + 507 originales del conjunto de prueba) | Carpeta compartida del equipo (`mammoai_imagenes.zip`) | Descomprimir dentro de `mammoai-prototipo/` (crea `data/processed` y `data/raw`) |
+| Imágenes desde la fuente oficial (alternativa) | [CBIS-DDSM](https://www.cancerimagingarchive.net/collection/cbis-ddsm/) y [Mini-MIAS](http://peipa.essex.ac.uk/info/mias.html) | `data/raw/`; luego `python main.py preprocess` |
+
+Sin las imágenes la app funciona para analizar estudios nuevos, pero el tutor y los datos de demostración
+necesitan `data/processed` y `data/raw`. El zip se arma con `python scripts/empaquetar_imagenes.py`.
+
+### 9.2 Requisitos y pasos
+
 **Requisitos:** Windows 10/11 de 64 bits, **Python 3.12** y el **Visual C++ Redistributable 2015-2022** (lo
 necesita PostgreSQL). Una GPU NVIDIA es opcional: sin ella todo funciona en CPU.
 

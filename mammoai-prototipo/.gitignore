@@ -80,3 +80,11 @@ outputs/tests/*.sqlite
 outputs/feedback/
 outputs/*.log
 *.local.md
+
+# === Datos que SÍ se suben (texto pequeño, sin imágenes) ===
+# (el .gitignore raíz del repositorio ignora data/; aquí se reincluye lo necesario)
+!data/
+data/*
+!data/splits/
+!data/laterality_by_hash.json
+!data/tutor_predictions_val.csv

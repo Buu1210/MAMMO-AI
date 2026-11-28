@@ -10,6 +10,8 @@ DataLoaders de entrenamiento, validación y prueba con muestreo ponderado.
 from __future__ import annotations
 
 from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 from typing import Any, Dict, List, Optional, Tuple, Union
 
 import albumentations as A
@@ -248,11 +250,17 @@ class MammographyDataset(Dataset):
             FileNotFoundError: Si la imagen no existe.
         """
         p = Path(raw_path)
-        if not p.is_absolute():
-            p = self.data_root / p
-        if not p.exists():
-            raise FileNotFoundError(f"Imagen no encontrada: {p}")
-        return p
+        candidates = [p] if p.is_absolute() else [self.data_root / p]
+        # Rutas portables: "data/processed/..." relativas a la raíz del proyecto, y rutas
+        # absolutas de otro equipo reubicadas bajo el data/ local.
+        candidates.append(PROJECT_ROOT / p)
+        parts = Path(str(raw_path).replace("\\", "/")).parts
+        if "data" in parts:
+            candidates.append(PROJECT_ROOT.joinpath(*parts[len(parts) - 1 - parts[::-1].index("data"):]))
+        for candidate in candidates:
+            if candidate.exists():
+                return candidate
+        raise FileNotFoundError(f"Imagen no encontrada: {p}")
 
     def _load_image(self, path: Path) -> np.ndarray:
         """
