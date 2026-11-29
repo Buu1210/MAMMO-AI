@@ -30,3 +30,4 @@
 * [Patrones de diseño](patrones-diseno.md)
 * [Arquitectura de datos y diseño de base de datos](diseno-base-datos.md)
 * [Estructura del repositorio](estructura-repositorio.md)
+* [Manual de usuario](MANUAL_USUARIO.md)
